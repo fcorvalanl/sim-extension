@@ -1,0 +1,62 @@
+"""
+Construcción de los entornos.
+ 
+Pila de wrappers (de abajo hacia arriba):
+  DroneEnv -> JitCacheFlush -> MetricsWrapper -> ReceiverObservation
+           -> VelocityAction -> [DiscreteAction]
+           -> ScalarRewardWrapper | VectorRewardWrapper
+"""
+from dataclasses import replace
+ 
+from . import adapter
+from .actions import DiscreteAction, VelocityAction
+from .energy import UAVParams, dbm_to_w
+from .maintenance import JitCacheFlush
+from .observations import ReceiverObservation
+from .rewards import MetricsWrapper, ScalarRewardWrapper, VectorRewardWrapper
+from .scenarios import get_scenario
+ 
+# Criterio de agregación de SE usado en TODOS los experimentos (1.1.2)
+SE_CRITERION = "mean"
+SINR_MIN_DB = None      # umbral de servicio; None = sin umbral
+ 
+# Cada cuántos pasos se vacían las cachés de Dr.Jit (ver maintenance.py)
+JIT_FLUSH_EVERY = 25
+ 
+ 
+def make_env(scenario="urban", reward="scalar", action_mode="continuous",
+             criterion=SE_CRITERION, sinr_min_db=SINR_MIN_DB,
+             params=None, iface=adapter, simulator=None, max_steps=None,
+             render_mode=None):
+    """
+    reward:      'scalar' (DQN, PPO) o 'vector' (Envelope, PGMORL)
+    action_mode: 'continuous' (PPO, PGMORL) o 'discrete' (DQN, Envelope)
+    max_steps:   reemplaza los pasos por episodio del escenario (solo pruebas rápidas)
+    render_mode: se acepta por compatibilidad con morl-baselines, que lo pide al
+                 crear entornos, pero se ignora: renderizar cada paso es muy
+                 costoso y no se usa.
+    iface, simulator: solo para pruebas (simulador ficticio).
+    """
+    sc = get_scenario(scenario) if isinstance(scenario, str) else scenario
+    if max_steps is not None:
+        sc = replace(sc, max_steps=max_steps)
+    params = replace(params or UAVParams(), P_tx=dbm_to_w(sc.tx_power_dbm))
+ 
+    env = simulator if simulator is not None else adapter.make_simulator(sc)
+    area = sc.area or iface.get_scene_area(env.unwrapped)
+ 
+    env = JitCacheFlush(env, every=JIT_FLUSH_EVERY)
+    env = MetricsWrapper(env, iface, sc.dt, params, criterion, sinr_min_db)
+    env = ReceiverObservation(env, iface, area, sc.num_receivers, sc.v_max)
+    env = VelocityAction(env, iface, sc.altitude, sc.v_max, sc.dt, area)
+    if action_mode == "discrete":
+        env = DiscreteAction(env)
+    elif action_mode != "continuous":
+        raise ValueError("action_mode debe ser 'continuous' o 'discrete'")
+ 
+    E_ref = params.P_hover * sc.dt          # energía de hover en un paso
+    if reward == "scalar":
+        return ScalarRewardWrapper(env, E_ref)
+    if reward == "vector":
+        return VectorRewardWrapper(env, E_ref)
+    raise ValueError("reward debe ser 'scalar' o 'vector'")
