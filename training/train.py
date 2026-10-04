@@ -5,6 +5,10 @@ Ejemplos:
   python training/train.py --algo pgmorl --scenario urban --steps 500 --smoke
 Guarda en results/<escenario>/<algo>/seed<k>/ (o results_smoke/ con --smoke)
 el modelo, los registros y config.json.
+ 
+Si existe tuning/<algo>_best.json (resultado de tune.py), usa esos
+hiperparámetros; --no-tuned lo desactiva. Las pruebas rápidas solo los usan si
+se indica la carpeta con --tuned-dir (por ejemplo, tuning_smoke).
 """
 import argparse
 import json
@@ -22,6 +26,11 @@ from sim_extension.envs import SE_CRITERION, SINR_MIN_DB
 from sim_extension.scenarios import SCENARIOS, get_scenario
  
  
+def load_tuned(algo, directory):
+    path = Path(directory) / f"{algo}_best.json"
+    return (json.loads(path.read_text()), str(path)) if path.exists() else (None, None)
+ 
+ 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--algo", choices=MONO + MULTI, required=True)
@@ -30,6 +39,11 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--smoke", action="store_true",
                     help="prueba rápida: episodios cortos y umbrales de aprendizaje reducidos")
+    ap.add_argument("--no-tuned", action="store_true",
+                    help="ignora los hiperparámetros ajustados y usa los valores por defecto")
+    ap.add_argument("--tuned-dir", default=None,
+                    help="carpeta de <algo>_best.json (por defecto: tuning; en pruebas "
+                         "rápidas no se usa ninguna salvo que se indique)")
     args = ap.parse_args()
  
     root = Path("results_smoke" if args.smoke else "results")
@@ -37,6 +51,17 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
  
     hp = dict(HYPERPARAMS[args.algo])
+    tuned, tuned_path = None, None
+    if not args.no_tuned and (args.tuned_dir or not args.smoke):
+        tuned, tuned_path = load_tuned(args.algo, args.tuned_dir or "tuning")
+    if tuned:
+        hp.update(tuned["params"])
+        print(f"Hiperparámetros ajustados desde {tuned_path}: {tuned['params']}")
+    if args.algo == "envelope":
+        # Calendarios de exploración y homotopía sobre todo el presupuesto,
+        # igual que en la búsqueda de hiperparámetros (tune.py)
+        hp.setdefault("epsilon_decay_steps", args.steps)
+        hp.setdefault("homotopy_decay_steps", args.steps)
     train_kw = dict(TRAIN_KWARGS.get(args.algo, {}))
     if args.smoke:
         hp.update(SMOKE_OVERRIDES[args.algo])
@@ -47,6 +72,10 @@ def main():
     if args.smoke:
         scenario_params["max_steps"] = SMOKE_MAX_STEPS
     config = dict(vars(args), action_mode=ACTION_MODE[args.algo], device=DEVICE[args.algo],
+                  tuned_from=(None if not tuned else
+                              dict(file=tuned_path,
+                                   best_trial=tuned["best_trial"],
+                                   best_value=tuned["best_value"])),
                   hyperparams=hp, train_kwargs=train_kw, ref_point=REF_POINT,
                   se_criterion=SE_CRITERION, sinr_min_db=SINR_MIN_DB,
                   scenario_params=scenario_params, uav_params=UAVParams().__dict__)

@@ -3,6 +3,7 @@
 # TensorFlow; si no, Sionna puede perder la GPU.
 import env.environment.gymnasium_env  # noqa: F401
  
+import inspect
 import os
  
 import gymnasium as gym
@@ -12,7 +13,7 @@ import numpy as np
 import torch
  
 import sim_extension  # noqa: F401  (registra los entornos)
-from hyperparams import ACTION_MODE, DEVICE, SMOKE_MAX_STEPS
+from hyperparams import ACTION_MODE, DEVICE, PGMORL_EVAL_EPISODES, SMOKE_MAX_STEPS
 from sim_extension.envs import make_env
  
 MONO = ("dqn", "ppo")
@@ -23,6 +24,18 @@ MULTI = ("envelope", "pgmorl")
 # Correcciones de morl-baselines 1.3.0 en tiempo de ejecución.
 # No modifican la librería instalada.
 # ---------------------------------------------------------------------------
+def _limit_pgmorl_eval_episodes():
+    """PGMORL llama a policy_eval sin indicar el número de episodios, cuyo valor
+    por defecto es 5. Se cambia el valor por defecto solo para MOPPO, la clase
+    de las políticas de PGMORL. Un número explícito se respeta."""
+    from morl_baselines.single_policy.ser.mo_ppo import MOPPO
+    original = MOPPO.policy_eval
+
+    def policy_eval(self, eval_env, num_episodes=PGMORL_EVAL_EPISODES, *args, **kwargs):
+        return original(self, eval_env, num_episodes, *args, **kwargs)
+
+    MOPPO.policy_eval = policy_eval
+
 def _force_wandb_mode():
     """morl-baselines llama a setup_wandb sin el parámetro `mode`, cuyo valor
     por defecto es "online", e ignora WANDB_MODE. Se fuerza WANDB_MODE
@@ -57,9 +70,19 @@ def _fix_per_cuda():
  
             cls.update_priorities = update_priorities
  
- 
+
+_limit_pgmorl_eval_episodes() 
 _force_wandb_mode()
 _fix_per_cuda()
+ 
+ 
+def accepted_kwargs(cls, kwargs):
+    """Descarta, avisando, los hiperparámetros que el constructor no acepta."""
+    params = inspect.signature(cls.__init__).parameters
+    ok = {k: v for k, v in kwargs.items() if k in params}
+    for k in sorted(set(kwargs) - set(ok)):
+        print(f"Aviso: {cls.__name__} no acepta '{k}'; se ignora.")
+    return ok
  
  
 # ---------------------------------------------------------------------------
@@ -99,19 +122,19 @@ def build_mono(algo, scenario, hp, seed, out, smoke=False):
                 tensorboard_log=str(out / "tb"), **hp)
  
  
-def build_multi(algo, scenario, hp, seed, ref_point, smoke=False):
+def build_multi(algo, scenario, hp, seed, ref_point, smoke=False, log=True):
     if algo == "envelope":
         import mo_gymnasium as mo_gym
         from morl_baselines.multi_policy.envelope.envelope import Envelope
         env = mo_gym.make(env_id(scenario, multi=True, smoke=smoke),
                           action_mode=ACTION_MODE[algo])
-        return Envelope(env, device=DEVICE[algo], seed=seed, log=True, **hp)
+        return Envelope(env, device=DEVICE[algo], seed=seed, log=log,
+                        **accepted_kwargs(Envelope, hp))
     # PGMORL crea sus propios entornos desde el id (acción continua por defecto)
-    # PGMORL suma el origen a cada evaluación y recorta en cero
-    # (pgmorl.py, línea 268): debe ser el punto de referencia
-    # con el signo opuesto, para que las evaluaciones queden positivas.
-    #origin=-np.array(ref_point)
     from morl_baselines.multi_policy.pgmorl.pgmorl import PGMORL
     return PGMORL(env_id=env_id(scenario, multi=True, smoke=smoke),
-                  origin=-np.array(ref_point), device=DEVICE[algo], seed=seed, log=True, **hp)
- 
+                  # PGMORL suma el origen a cada evaluación y recorta en cero
+                  # (pgmorl.py, línea 268): debe ser el punto de referencia
+                  # con el signo opuesto, para que las evaluaciones queden positivas.
+                  origin=-np.array(ref_point), device=DEVICE[algo],
+                  seed=seed, log=log, **accepted_kwargs(PGMORL, hp))

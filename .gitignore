@@ -2,6 +2,10 @@ results/*
 
 results_smoke/
 
+analysis_smoke/
+
+tuning_smoke/
+
 wandb/
 
 .pytest_cache/
