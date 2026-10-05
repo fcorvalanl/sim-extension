@@ -46,6 +46,8 @@ class FakeDroneEnv(gym.Env):
         self.dron_Realista = _Drone(self.gain, self.sink)
         self.receptores = [SimpleNamespace(x=10.0 * (i + 1), y=0.0, z=1.5)
                            for i in range(self.n_rx)]
+        # Igual que el simulador real, las posiciones actuales están en rt.rx_list
+        self.rt.rx_list = [SimpleNamespace(position=[r.x, r.y, r.z]) for r in self.receptores]
         return self.dron_Realista.pos.astype(np.float32), {}
 
     def step(self, action):

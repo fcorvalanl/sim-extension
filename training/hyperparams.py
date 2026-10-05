@@ -110,3 +110,11 @@ SMOKE_TRAIN_KWARGS = {
 # usa 5 por defecto (4 evaluaciones x 6 políticas x 5 x 300 = 36 000 pasos por
 # entrenamiento). Con 1: 7 200 pasos. Igual en la búsqueda y en el entrenamiento.
 PGMORL_EVAL_EPISODES = 1
+
+
+# ---------------------------------------------------------------------------
+# Escenarios de los experimentos (make_experiments.py incluye solo los listos)
+# y escenario de la búsqueda de hiperparámetros.
+# ---------------------------------------------------------------------------
+EXPERIMENT_SCENARIOS = ["usach", "usach_evac", "suburban", "suburban_evac"]
+TUNE_SCENARIO = "usach"

@@ -75,8 +75,12 @@ def get_uav_velocity_xy(u):
 
 
 def get_receivers_xy(u):
-    """Posiciones horizontales de los receptores [m], forma (N, 2)."""
-    return np.array([[r.x, r.y] for r in u.receptores], dtype=float)
+    """Posiciones horizontales ACTUALES de los receptores [m], forma (N, 2).
+    La movilidad del simulador escribe las posiciones en los receptores de
+    Sionna (rt.rx_list). Los objetos de receptores conservan solo la
+    posición inicial del episodio, así que no son adecuadas para la observación."""
+    return np.array([np.asarray(rx.position, dtype=float).ravel()[:2]
+                     for rx in u.rt.rx_list])
 
 
 def get_sinr_db(info):
