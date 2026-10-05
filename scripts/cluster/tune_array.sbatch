@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Búsqueda de hiperparámetros con Optuna en el clúster.
+# Cada tarea recibe una GPU y lanza K trabajadores del MISMO agente. Todos
+# comparten el estudio (tuning/<escenario>/<algo>.journal) y se detienen
+# cuando el estudio completa TUNE_TRIALS intentos.
+#
+# Uso, desde la raíz de sim-extension (un arreglo por agente):
+#   for algo in dqn ppo envelope pgmorl; do
+#       sbatch --array=0-0 --export=ALL,ALGO=$algo,K=3 scripts/cluster/tune_array.sbatch
+#   done
+# Con 4 GPU, esto usa una GPU por agente, con 3 trabajadores en cada una.
+# Si una tarea se corta, relanzarla continúa el mismo estudio.
+#
+#SBATCH --job-name=simext-tune
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=12
+#SBATCH --mem=60G
+#SBATCH --time=48:00:00
+#SBATCH --output=logs/%x_%A_%a.out
+# AJUSTAR según tu clúster (descomenta si corresponde):
+##SBATCH --partition=NOMBRE_PARTICION
+##SBATCH --account=NOMBRE_CUENTA
+
+set -u
+source "${VENV:-$HOME/tesis/venv}/bin/activate"   # AJUSTAR o exportar VENV
+export WANDB_MODE=offline
+
+ALGO=${ALGO:?Falta ALGO (dqn, ppo, envelope o pgmorl)}
+SCENARIO=${SCENARIO:-urban}
+K=${K:-3}
+export OMP_NUM_THREADS=$(( SLURM_CPUS_PER_TASK / K ))
+mkdir -p logs/tune
+
+echo "=== Búsqueda $ALGO/$SCENARIO en $(hostname), GPU $CUDA_VISIBLE_DEVICES, $K trabajadores | $(date) ==="
+pids=()
+for i in $(seq 1 "$K"); do
+    python training/tune.py --algo "$ALGO" --scenario "$SCENARIO" \
+        > "logs/tune/${ALGO}_${SCENARIO}_task${SLURM_ARRAY_TASK_ID}_w${i}.log" 2>&1 &
+    pids+=($!)
+    sleep 60          # escalona el inicio: cada trabajador carga la escena y TensorFlow
+done
+status=0
+for p in "${pids[@]}"; do wait "$p" || status=1; done
+python training/tune.py --algo "$ALGO" --scenario "$SCENARIO" --report
+exit $status
