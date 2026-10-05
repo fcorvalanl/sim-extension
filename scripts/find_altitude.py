@@ -3,7 +3,8 @@ Busca la altura fija mínima sin colisiones en el área de vuelo del escenario.
 Recorre el área en líneas paralelas a x y a y (cada ESPACIADO metros) y
 cuenta cuántas atraviesan algún edificio a cada altura candidata.
 
-Ejecutar: python scripts/find_altitude.py 60 80 100 120 150
+Ejecutar: python scripts/find_altitude.py [escenario] [alturas...]
+  python scripts/find_altitude.py usach 90 100 110 120
 """
 import sys
 
@@ -13,9 +14,12 @@ from sim_extension import adapter
 from sim_extension.scenarios import get_scenario
 
 ESPACIADO = 5.0   # m entre líneas
-alturas = [float(a) for a in sys.argv[1:]] or [60, 80, 100, 120, 150]
+args = sys.argv[1:]
+escenario = args.pop(0) if args and not args[0].replace(".", "").isdigit() else "urban"
+alturas = [float(a) for a in args] or [60, 80, 100, 120, 150]
 
-sc = get_scenario("urban")
+sc = get_scenario(escenario)
+print(f"Escenario: {escenario}")
 env = adapter.make_simulator(sc)
 env.reset(seed=0)
 u = env.unwrapped
