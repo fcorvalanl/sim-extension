@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from sim_extension.energy import (UAVParams, communication_power, dbm_to_w,
-                                  propulsion_power, step_energy)
+                                  hover_step_energy, propulsion_power, step_energy)
 
 P = UAVParams()
 
@@ -42,3 +42,13 @@ def test_energy_scales_with_dt():
     E1, _ = step_energy([0, 0], [5, 0], 1.0, P)
     E2, _ = step_energy([0, 0], [10, 0], 2.0, P)   # misma velocidad
     assert E2 == pytest.approx(2 * E1)
+
+
+def test_communication_power_earth_pico():
+    """Modelo EARTH de celda pico (Auer et al., 2011): 6,8 W + 4,0 x P_tx."""
+    assert communication_power(UAVParams(P_tx=0.1)) == pytest.approx(7.2)
+    assert communication_power(UAVParams(P_tx=0.0)) == pytest.approx(6.8)
+
+
+def test_hover_step_energy():
+    assert hover_step_energy(UAVParams(P_tx=0.1), 1.0) == pytest.approx(168.48 + 7.2, abs=0.05)

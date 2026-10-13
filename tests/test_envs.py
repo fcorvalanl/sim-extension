@@ -55,7 +55,7 @@ def test_comm_power_from_scenario(fake_sim, fake_scenario):
     env = build(fake_sim, fake_scenario)
     env.reset(seed=0)
     info = env.step(np.zeros(2))[-1]
-    assert info["E_comm"] == pytest.approx(1.0 + UAVParams().P_circ)   # 30 dBm = 1 W
+    assert info["E_comm"] == pytest.approx(6.8 + 4.0 * 0.1)   # EARTH, celda pico, 20 dBm = 0,1 W -> 7,2 J por paso de 1 s           ====> EXPLICAR MEJOR
 
 
 def test_invalid_modes(fake_sim, fake_scenario):

@@ -1,0 +1,465 @@
+{
+  "origen_lat": -33.4479271,
+  "origen_lon": -70.6854952,
+  "edificios_comparados": 114,
+  "residuo_mediana_m": 1.08,
+  "residuo_max_m": 37.59,
+  "detalle": [
+    {
+      "edificio": "Mall Plaza Alameda",
+      "residuo_m": 37.59
+    },
+    {
+      "edificio": "Departamento de Desarrollo de Talentos Artísticos",
+      "residuo_m": 16.85
+    },
+    {
+      "edificio": "Paseo Arauco Estación",
+      "residuo_m": 13.35
+    },
+    {
+      "edificio": "Comunidad Centro Comercial Persa Estación",
+      "residuo_m": 13.13
+    },
+    {
+      "edificio": "Biblioteca de Santiago",
+      "residuo_m": 12.57
+    },
+    {
+      "edificio": "Biblioteca Central",
+      "residuo_m": 12.38
+    },
+    {
+      "edificio": "Departamento de Ingeniería Industrial",
+      "residuo_m": 9.75
+    },
+    {
+      "edificio": "Market Da Hua",
+      "residuo_m": 9.65
+    },
+    {
+      "edificio": "Facultad de Ingeniería",
+      "residuo_m": 9.21
+    },
+    {
+      "edificio": "Departamento de Ingenieria Metalúrgica e Ingeniería Mecánica",
+      "residuo_m": 9.2
+    },
+    {
+      "edificio": "Dirección de Finanzas",
+      "residuo_m": 8.56
+    },
+    {
+      "edificio": "Departamento Ingeniería Química",
+      "residuo_m": 8.03
+    },
+    {
+      "edificio": "Mercado Ferretero",
+      "residuo_m": 7.98
+    },
+    {
+      "edificio": "Block 3",
+      "residuo_m": 7.69
+    },
+    {
+      "edificio": "Talleres de Especies Valoradas",
+      "residuo_m": 7.62
+    },
+    {
+      "edificio": "Departamento de Ingeniería Eléctrica",
+      "residuo_m": 7.61
+    },
+    {
+      "edificio": "Facultad Tecnológica",
+      "residuo_m": 7.15
+    },
+    {
+      "edificio": "Facultad de Química y Biología",
+      "residuo_m": 6.65
+    },
+    {
+      "edificio": "Laboratorio y Salas de Clases Facultad de Ciencias Médicas",
+      "residuo_m": 6.54
+    },
+    {
+      "edificio": "Edificio FAE",
+      "residuo_m": 5.99
+    },
+    {
+      "edificio": "Escuela de Artes y Oficios",
+      "residuo_m": 5.79
+    },
+    {
+      "edificio": "Departamento de Ingenieria Informática (DIINF)",
+      "residuo_m": 5.62
+    },
+    {
+      "edificio": "Laboratorio de Física",
+      "residuo_m": 5.61
+    },
+    {
+      "edificio": "Laboratorio de Física",
+      "residuo_m": 5.61
+    },
+    {
+      "edificio": "Ingeniería Textil",
+      "residuo_m": 5.54
+    },
+    {
+      "edificio": "Vicerrectoría de Investigación, Desarrollo e Innovación",
+      "residuo_m": 4.86
+    },
+    {
+      "edificio": "Edificio Programa Bachillerato",
+      "residuo_m": 4.5
+    },
+    {
+      "edificio": "Departamento de Deportes y Piscina Temperada",
+      "residuo_m": 4.17
+    },
+    {
+      "edificio": "Placacentro Masisa",
+      "residuo_m": 3.86
+    },
+    {
+      "edificio": "Museo Artequin",
+      "residuo_m": 3.42
+    },
+    {
+      "edificio": "Facultad Química y Biología",
+      "residuo_m": 3.38
+    },
+    {
+      "edificio": "Laboratorio Ciencias Médicas CIBAP",
+      "residuo_m": 3.31
+    },
+    {
+      "edificio": "Departamento de Física",
+      "residuo_m": 2.82
+    },
+    {
+      "edificio": "Escuela de Arquitectura",
+      "residuo_m": 2.77
+    },
+    {
+      "edificio": "Escuela de Arquitectura",
+      "residuo_m": 2.77
+    },
+    {
+      "edificio": "Planetario Chile",
+      "residuo_m": 2.66
+    },
+    {
+      "edificio": "Chile",
+      "residuo_m": 2.42
+    },
+    {
+      "edificio": "Block 6",
+      "residuo_m": 2.24
+    },
+    {
+      "edificio": "Block 7",
+      "residuo_m": 2.01
+    },
+    {
+      "edificio": "Departamento de Matemáticas y Ciencia de la Computación",
+      "residuo_m": 1.91
+    },
+    {
+      "edificio": "Dirección Meteorológica de Chile",
+      "residuo_m": 1.83
+    },
+    {
+      "edificio": "Carnes Susaron",
+      "residuo_m": 1.8
+    },
+    {
+      "edificio": "Block 5",
+      "residuo_m": 1.76
+    },
+    {
+      "edificio": "Jardín Infantil y Sala Cuna",
+      "residuo_m": 1.56
+    },
+    {
+      "edificio": "Matucana 100",
+      "residuo_m": 1.56
+    },
+    {
+      "edificio": "DGAC - Escuela Técnica Aeronáutica",
+      "residuo_m": 1.51
+    },
+    {
+      "edificio": "Casino DIQ",
+      "residuo_m": 1.49
+    },
+    {
+      "edificio": "El Ancianito",
+      "residuo_m": 1.47
+    },
+    {
+      "edificio": "Zárate Empresas",
+      "residuo_m": 1.25
+    },
+    {
+      "edificio": "CENI - VIME",
+      "residuo_m": 1.23
+    },
+    {
+      "edificio": "Museo de Enmbrio-Fetología Dr. Jaime Pereda Tapiol",
+      "residuo_m": 1.23
+    },
+    {
+      "edificio": "Casas 1 a 4",
+      "residuo_m": 1.22
+    },
+    {
+      "edificio": "Internet Café",
+      "residuo_m": 1.16
+    },
+    {
+      "edificio": "Ingeniería Mecánica",
+      "residuo_m": 1.11
+    },
+    {
+      "edificio": "Ingeniería Mecánica",
+      "residuo_m": 1.11
+    },
+    {
+      "edificio": "Viviana",
+      "residuo_m": 1.11
+    },
+    {
+      "edificio": "Edificio Ecoorigen",
+      "residuo_m": 1.09
+    },
+    {
+      "edificio": "Edificio de Alimentos CECTA",
+      "residuo_m": 1.07
+    },
+    {
+      "edificio": "Casas 17 a 24",
+      "residuo_m": 1.06
+    },
+    {
+      "edificio": "Royal Club",
+      "residuo_m": 1.02
+    },
+    {
+      "edificio": "Los Heroes",
+      "residuo_m": 1.01
+    },
+    {
+      "edificio": "Ingeniería en Minas",
+      "residuo_m": 0.99
+    },
+    {
+      "edificio": "Departamento de Ingeniería Geográfica",
+      "residuo_m": 0.95
+    },
+    {
+      "edificio": "Escuelas de Periodismo y Psicología",
+      "residuo_m": 0.92
+    },
+    {
+      "edificio": "La Caserita",
+      "residuo_m": 0.92
+    },
+    {
+      "edificio": "Edificio Administrativo Usach",
+      "residuo_m": 0.91
+    },
+    {
+      "edificio": "Productos Disney",
+      "residuo_m": 0.89
+    },
+    {
+      "edificio": "Block 12",
+      "residuo_m": 0.87
+    },
+    {
+      "edificio": "Laboratorios Integrales en Metalurgia y Materiales",
+      "residuo_m": 0.87
+    },
+    {
+      "edificio": "H.M.C.",
+      "residuo_m": 0.86
+    },
+    {
+      "edificio": "Departamento Obras Civiles",
+      "residuo_m": 0.85
+    },
+    {
+      "edificio": "Block 10",
+      "residuo_m": 0.83
+    },
+    {
+      "edificio": "Rapran",
+      "residuo_m": 0.83
+    },
+    {
+      "edificio": "Block 13",
+      "residuo_m": 0.81
+    },
+    {
+      "edificio": "Banco de Chile",
+      "residuo_m": 0.8
+    },
+    {
+      "edificio": "Block 14",
+      "residuo_m": 0.77
+    },
+    {
+      "edificio": "Auditorio Armando Quezada",
+      "residuo_m": 0.7
+    },
+    {
+      "edificio": "Centro de Llamados Internet",
+      "residuo_m": 0.7
+    },
+    {
+      "edificio": "Ofina ESUS",
+      "residuo_m": 0.67
+    },
+    {
+      "edificio": "Auditorio Facultad Química y Biología",
+      "residuo_m": 0.63
+    },
+    {
+      "edificio": "Dirección General del Crédito",
+      "residuo_m": 0.61
+    },
+    {
+      "edificio": "Federación de Estudiantes USACh",
+      "residuo_m": 0.61
+    },
+    {
+      "edificio": "Pabellón Forma",
+      "residuo_m": 0.59
+    },
+    {
+      "edificio": "Facultad de Derecho",
+      "residuo_m": 0.59
+    },
+    {
+      "edificio": "Centro de Innovación Facultad de Ingeniería",
+      "residuo_m": 0.59
+    },
+    {
+      "edificio": "Block 11",
+      "residuo_m": 0.56
+    },
+    {
+      "edificio": "Salas de Clases Nuevo Mundo",
+      "residuo_m": 0.5
+    },
+    {
+      "edificio": "Panadería y Pastelería Universal",
+      "residuo_m": 0.48
+    },
+    {
+      "edificio": "Paraninfo",
+      "residuo_m": 0.47
+    },
+    {
+      "edificio": "Block 19",
+      "residuo_m": 0.46
+    },
+    {
+      "edificio": "Laboratorio de Idiomas",
+      "residuo_m": 0.45
+    },
+    {
+      "edificio": "Block 15",
+      "residuo_m": 0.42
+    },
+    {
+      "edificio": "Aula Magna",
+      "residuo_m": 0.41
+    },
+    {
+      "edificio": "Co-work Ingeniería Eléctrica",
+      "residuo_m": 0.41
+    },
+    {
+      "edificio": "Facultad de Administración y Economía",
+      "residuo_m": 0.36
+    },
+    {
+      "edificio": "Facultad de Administración y Economía",
+      "residuo_m": 0.36
+    },
+    {
+      "edificio": "Block 16",
+      "residuo_m": 0.35
+    },
+    {
+      "edificio": "Complejo Informático Salón Bulnes",
+      "residuo_m": 0.35
+    },
+    {
+      "edificio": "Facultad de Humanidades",
+      "residuo_m": 0.34
+    },
+    {
+      "edificio": "Decanato Facultad de Ciencias Médicas",
+      "residuo_m": 0.33
+    },
+    {
+      "edificio": "Refrigeración",
+      "residuo_m": 0.31
+    },
+    {
+      "edificio": "Block 18",
+      "residuo_m": 0.3
+    },
+    {
+      "edificio": "Block 17",
+      "residuo_m": 0.29
+    },
+    {
+      "edificio": "Centro de Salud Amengual de la Usach",
+      "residuo_m": 0.29
+    },
+    {
+      "edificio": "Edificio Recicla",
+      "residuo_m": 0.29
+    },
+    {
+      "edificio": "Escuela de Enfermería",
+      "residuo_m": 0.27
+    },
+    {
+      "edificio": "Registro Académico",
+      "residuo_m": 0.27
+    },
+    {
+      "edificio": "Radio USACH",
+      "residuo_m": 0.26
+    },
+    {
+      "edificio": "Gimnasio Usach",
+      "residuo_m": 0.24
+    },
+    {
+      "edificio": "Hotel Ralief",
+      "residuo_m": 0.23
+    },
+    {
+      "edificio": "Biblioteca Facultad de Humanidades",
+      "residuo_m": 0.22
+    },
+    {
+      "edificio": "casas 5 a 12",
+      "residuo_m": 0.22
+    },
+    {
+      "edificio": "Casas 13 a 16",
+      "residuo_m": 0.12
+    },
+    {
+      "edificio": "Casa Central",
+      "residuo_m": 0.09
+    }
+  ]
+}

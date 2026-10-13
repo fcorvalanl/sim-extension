@@ -1,0 +1,98 @@
+[
+ {
+  "osm_key": "way/1228298832",
+  "height_m": 111.0,
+  "source": "levels",
+  "building": "apartments"
+ },
+ {
+  "osm_key": "way/1228298887",
+  "height_m": 102.0,
+  "source": "levels",
+  "building": "yes"
+ },
+ {
+  "osm_key": "way/1228298833",
+  "height_m": 93.0,
+  "source": "levels",
+  "building": "apartments"
+ },
+ {
+  "osm_key": "way/1228298834",
+  "height_m": 93.0,
+  "source": "levels",
+  "building": "apartments"
+ },
+ {
+  "osm_key": "way/1228298881",
+  "height_m": 90.0,
+  "source": "levels",
+  "building": "apartments"
+ },
+ {
+  "osm_key": "way/370397280",
+  "height_m": 87.0,
+  "source": "levels",
+  "building": "apartments"
+ },
+ {
+  "osm_key": "way/1228298880",
+  "height_m": 84.0,
+  "source": "levels",
+  "building": "apartments"
+ },
+ {
+  "osm_key": "way/1228298870",
+  "height_m": 78.0,
+  "source": "levels",
+  "building": "apartments"
+ },
+ {
+  "osm_key": "way/1228298882",
+  "height_m": 78.0,
+  "source": "levels",
+  "building": "yes"
+ },
+ {
+  "osm_key": "way/607858262",
+  "height_m": 75.0,
+  "source": "levels",
+  "building": "apartments"
+ },
+ {
+  "osm_key": "way/1127938097",
+  "height_m": 66.0,
+  "source": "levels",
+  "building": "yes"
+ },
+ {
+  "osm_key": "way/370397484",
+  "height_m": 54.0,
+  "source": "levels",
+  "building": "apartments"
+ },
+ {
+  "osm_key": "way/1228298877",
+  "height_m": 54.0,
+  "source": "levels",
+  "building": "yes"
+ },
+ {
+  "osm_key": "way/607858261",
+  "height_m": 48.0,
+  "source": "levels",
+  "building": "apartments"
+ },
+ {
+  "osm_key": "way/981044538",
+  "height_m": 30.0,
+  "source": "levels",
+  "building": "university"
+ },
+ {
+  "osm_key": "way/45303671",
+  "height_m": 21.0,
+  "source": "levels",
+  "building": "yes"
+ }
+]

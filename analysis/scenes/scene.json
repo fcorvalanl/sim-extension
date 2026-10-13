@@ -1,0 +1,44 @@
+{
+  "escena": "data/scenes/usach/scene.xml",
+  "tamano_m": [
+    1200,
+    1200
+  ],
+  "centro_xy": [
+    0.0,
+    0.0
+  ],
+  "cabe_cuadrado_de_lado": true,
+  "nivel_suelo_m": 0.0,
+  "rayos_sin_impacto": 0.004,
+  "escena_completa": {
+    "fraccion_construida": 0.231,
+    "altura_media_m": 8.7,
+    "altura_mediana_m": 6.0,
+    "altura_p90_m": 12.0,
+    "altura_max_m": 102.0,
+    "fraccion_sobre_vuelo": 0.0025
+  },
+  "cuadrado_central": {
+    "fraccion_construida": 0.25,
+    "altura_media_m": 8.5,
+    "altura_mediana_m": 6.0,
+    "altura_p90_m": 15.0,
+    "altura_max_m": 102.0,
+    "fraccion_sobre_vuelo": 0.0033
+  },
+  "simulador": {
+    "ms_por_paso": 959,
+    "termino_por_colision": false,
+    "receptores": 10,
+    "receptores_x": [
+      -332,
+      591
+    ],
+    "receptores_y": [
+      -502,
+      597
+    ],
+    "sinr_db_media": 2.8
+  }
+}

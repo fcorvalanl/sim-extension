@@ -1,12 +1,12 @@
 """
 Búsqueda de hiperparámetros con Optuna (parte de la metodología).
- 
+
 Cada ejecución de este script es un "trabajador": toma intentos (trials) de un
 estudio compartido y los ejecuta hasta que el estudio completa TUNE_TRIALS.
 Varios trabajadores pueden correr en paralelo (en el clúster, varios por GPU),
 porque el estudio se guarda en un archivo de registro (JournalStorage) apto
 para sistemas de archivos de red.
- 
+
 Reglas de la búsqueda (iguales para los cuatro agentes):
   - El mismo número de intentos y el mismo presupuesto de pasos por intento.
   - Episodios de VALIDACIÓN con semillas propias (20 000+), distintas de las
@@ -18,7 +18,7 @@ Métrica a maximizar:
   - Envelope, PGMORL: hipervolumen del frente de validación, en unidades
     físicas, con un punto de referencia fijo: SE = 0 y la energía de un
     episodio completo en vuelo estacionario, aumentada en 5 %.
- 
+
 Ejemplos (desde la raíz de sim-extension):
   python training/tune.py --algo dqn --scenario urban
   python training/tune.py --algo envelope --scenario urban --smoke
@@ -27,9 +27,9 @@ Ejemplos (desde la raíz de sim-extension):
 import argparse
 import json
 from pathlib import Path
- 
+
 import numpy as np
- 
+
 # agents debe importarse primero: carga el simulador antes que TensorFlow
 from agents import build_mono, build_multi, eval_env
 from evaluate import pgmorl_actor, preference_grid, run_episode
@@ -38,13 +38,13 @@ from hyperparams import (ACTION_MODE, HYPERPARAMS, REF_POINT, SMOKE_MAX_STEPS,
                          TUNE_REPORTS, TUNE_STEPS, TUNE_TRIALS, VAL_EPISODES_MONO,
                          VAL_SEED_BASE, VAL_WEIGHTS_ENVELOPE)
 from pgmorl_utils import FrozenObsNormalization, find_obs_normalizer, wrap_eval_env
-from sim_extension.energy import UAVParams, dbm_to_w
+from sim_extension.energy import UAVParams, dbm_to_w, hover_step_energy
 from sim_extension.envs import make_env
 from sim_extension.scenarios import SCENARIOS, get_scenario
- 
+
 TUNING_DIR = Path("tuning")
- 
- 
+
+
 # ---------------------------------------------------------------------------
 # Espacios de búsqueda: dos o tres hiperparámetros influyentes por agente
 # ---------------------------------------------------------------------------
@@ -67,18 +67,17 @@ def suggest(trial, algo):
         return dict(learning_rate=lr,
                     ent_coef=trial.suggest_categorical("ent_coef", [0.0, 0.001, 0.01]))
     raise ValueError(algo)
- 
- 
+
+
 # ---------------------------------------------------------------------------
 # Métricas de validación
 # ---------------------------------------------------------------------------
 def worst_energy_J(sc, max_steps):
     """Energía de un episodio completo en vuelo estacionario, +5 %."""
-    p = UAVParams()
-    p_total = p.P_hover + dbm_to_w(sc.tx_power_dbm) + p.P_circ
-    return 1.05 * p_total * sc.dt * max_steps
- 
- 
+    p = UAVParams(P_tx=dbm_to_w(sc.tx_power_dbm))
+    return 1.05 * hover_step_energy(p, sc.dt) * max_steps
+
+
 def hypervolume_physical(points, ref):
     """Hipervolumen 2D de puntos [SE, -energía], ambos maximizados."""
     p = np.asarray(points, dtype=float)
@@ -93,13 +92,13 @@ def hypervolume_physical(points, ref):
         hv += (f1 - ref[0]) * (f2 - prev)
         prev = f2
     return float(hv)
- 
- 
+
+
 def validate_mono(model, val_env, seeds, E_ref):
     act = lambda obs: model.predict(obs, deterministic=True)[0]   # noqa: E731
     return float(np.mean([run_episode(val_env, act, s, E_ref)["ratio"] for s in seeds]))
- 
- 
+
+
 def validate_points(policies, val_env, seeds, E_ref):
     points = []
     for act in policies:
@@ -107,14 +106,14 @@ def validate_points(policies, val_env, seeds, E_ref):
         points.append([np.mean([e["se_mean"] for e in eps]),
                        -np.mean([e["energy_J"] for e in eps])])
     return points
- 
- 
+
+
 # ---------------------------------------------------------------------------
 # Objetivo de Optuna
 # ---------------------------------------------------------------------------
 def make_objective(algo, scenario, steps, smoke):
     import optuna
- 
+
     sc = get_scenario(scenario)
     max_steps = SMOKE_MAX_STEPS if smoke else sc.max_steps
     E_ref = UAVParams().P_hover * sc.dt
@@ -122,7 +121,7 @@ def make_objective(algo, scenario, steps, smoke):
     val_seeds = [VAL_SEED_BASE + i for i in range(VAL_EPISODES_MONO)]
     val_seed_multi = [VAL_SEED_BASE]
     report_every = max(steps // TUNE_REPORTS, 1)
- 
+
     def objective(trial):
         hp = dict(HYPERPARAMS[algo])
         hp.update(suggest(trial, algo))
@@ -145,14 +144,14 @@ def make_objective(algo, scenario, steps, smoke):
                                      val_seed_multi, E_ref, hv_ref)
         finally:
             val_env.close()
- 
+
     return objective
- 
- 
+
+
 def _objective_mono(trial, algo, scenario, hp, out, steps, smoke, report_every,
                     val_env, seeds, E_ref, optuna):
     from stable_baselines3.common.callbacks import BaseCallback
- 
+
     class TrialEval(BaseCallback):
         """Valida cada `report_every` pasos, informa a Optuna y detiene si se poda.
         Se usa un callback (y no entrenamientos por tramos) para no alterar los
@@ -160,7 +159,7 @@ def _objective_mono(trial, algo, scenario, hp, out, steps, smoke, report_every,
         def __init__(self):
             super().__init__()
             self.k, self.pruned, self.last = 0, False, None
- 
+
         def _on_step(self):
             if self.num_timesteps % report_every:
                 return True
@@ -171,15 +170,15 @@ def _objective_mono(trial, algo, scenario, hp, out, steps, smoke, report_every,
                 self.pruned = True
                 return False
             return True
- 
+
     model = build_mono(algo, scenario, hp, seed=trial.number, out=out, smoke=smoke)
     cb = TrialEval()
     model.learn(steps, callback=cb)
     if cb.pruned:
         raise optuna.TrialPruned()
     return validate_mono(model, val_env, seeds, E_ref)
- 
- 
+
+
 def _objective_envelope(trial, scenario, hp, steps, smoke, report_every, val_env,
                         seeds, E_ref, hv_ref, optuna):
     # Calendarios explícitos sobre el presupuesto completo, para que entrenar
@@ -200,8 +199,8 @@ def _objective_envelope(trial, scenario, hp, steps, smoke, report_every, val_env
         if done < steps and trial.should_prune():
             raise optuna.TrialPruned()
     return hv
- 
- 
+
+
 def _objective_pgmorl(trial, scenario, hp, steps, smoke, val_env, seeds, E_ref, hv_ref):
     # PGMORL no puede entrenarse por tramos (su calentamiento siempre se ejecuta
     # completo): cada intento corre su estructura de búsqueda completa, sin poda.
@@ -212,8 +211,8 @@ def _objective_pgmorl(trial, scenario, hp, steps, smoke, val_env, seeds, E_ref, 
     env = FrozenObsNormalization(val_env, norm.obs_rms, getattr(norm, "epsilon", 1e-8))
     policies = [pgmorl_actor(ind.networks) for ind in agent.archive.individuals]
     return hypervolume_physical(validate_points(policies, env, seeds, E_ref), hv_ref)
- 
- 
+
+
 # ---------------------------------------------------------------------------
 def open_study(algo, scenario):
     import optuna
@@ -230,8 +229,8 @@ def open_study(algo, scenario):
     return optuna.create_study(study_name=f"{algo}_{scenario}", storage=storage,
                                sampler=sampler, pruner=pruner, direction="maximize",
                                load_if_exists=True)
- 
- 
+
+
 def write_best(study, algo, scenario, steps):
     import optuna
     done = [t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE]
@@ -248,8 +247,8 @@ def write_best(study, algo, scenario, steps):
     print(f"Mejor intento #{best.number}: valor = {best.value:.4f} | {best.params}")
     print(f"Intentos por estado: {info['trials']}")
     print(f"Guardado en {path}")
- 
- 
+
+
 def main():
     import optuna
     ap = argparse.ArgumentParser()
@@ -258,13 +257,13 @@ def main():
     ap.add_argument("--smoke", action="store_true", help="2 intentos muy cortos")
     ap.add_argument("--report", action="store_true", help="solo informa el estado del estudio")
     args = ap.parse_args()
- 
+
     global TUNING_DIR
     if args.smoke:
         TUNING_DIR = Path("tuning_smoke")
     steps = 300 if args.smoke else TUNE_STEPS
     n_trials = 2 if args.smoke else TUNE_TRIALS
- 
+
     study = open_study(args.algo, args.scenario)
     if not args.report:
         # Se detiene cuando el estudio completo (todos los trabajadores) llega a n_trials
@@ -274,7 +273,7 @@ def main():
         study.optimize(make_objective(args.algo, args.scenario, steps, args.smoke),
                        callbacks=[stop], catch=(RuntimeError, ValueError))
     write_best(study, args.algo, args.scenario, steps)
- 
- 
+
+
 if __name__ == "__main__":
     main()

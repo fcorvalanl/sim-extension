@@ -1,0 +1,6 @@
+{
+  "descripcion": "Correcciones manuales de altura. Clave: identificador de OpenStreetMap (way/123 o relation/456). Usar 'levels' (pisos) o 'height_m' (metros), y registrar siempre la fuente.",
+  "buildings": {
+    "way/0000000000": {"levels": 30, "source": "EJEMPLO: conteo de pisos en Street View, 2026-10"}
+  }
+}

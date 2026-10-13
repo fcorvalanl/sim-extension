@@ -1,0 +1,16 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "EJEMPLO - reemplazar por zonas reales" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-70.6836, -33.4494], [-70.6830, -33.4494],
+          [-70.6830, -33.4499], [-70.6836, -33.4499], [-70.6836, -33.4494]
+        ]]
+      }
+    }
+  ]
+}

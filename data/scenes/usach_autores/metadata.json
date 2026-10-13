@@ -1,0 +1,29 @@
+{
+  "name": "usach_autores",
+  "scene_xml": "../Environment-drones/Mapas-Sionna/xx-aaa.xml",
+  "center_lat": -33.449694,
+  "center_lon": -70.683306,
+  "side_m": 1000,
+  "service_center_local": [
+    203.54,
+    -195.97
+  ],
+  "service_area_local": [
+    -296.46,
+    703.54,
+    -695.97,
+    304.03
+  ],
+  "projection": "tmerc",
+  "origin_lat": -33.4479271,
+  "origin_lon": -70.6854952,
+  "osm_download_utc": "2026-10-05T02:01:34+00:00",
+  "osmnx_version": "2.1.1",
+  "walk_network": {
+    "nodes": 422,
+    "edges": 1046
+  },
+  "safe_zones": null,
+  "origin_source": "Estimado con scripts/align_scene.py: 114 edificios con nombre, residuo mediano 1,08 m",
+  "attribution": "Datos © colaboradores de OpenStreetMap, licencia ODbL"
+}

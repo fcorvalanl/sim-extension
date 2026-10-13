@@ -1,0 +1,44 @@
+{
+  "escena": "../Environment-drones/Mapas-Sionna/xx-aaa.xml",
+  "tamano_m": [
+    1500,
+    1300
+  ],
+  "centro_xy": [
+    203.5,
+    -196.0
+  ],
+  "cabe_cuadrado_de_lado": true,
+  "nivel_suelo_m": -0.0,
+  "rayos_sin_impacto": 0.004,
+  "escena_completa": {
+    "fraccion_construida": 0.132,
+    "altura_media_m": 14.9,
+    "altura_mediana_m": 15.9,
+    "altura_p90_m": 18.7,
+    "altura_max_m": 94.7,
+    "fraccion_sobre_vuelo": 0.0
+  },
+  "cuadrado_central": {
+    "fraccion_construida": 0.178,
+    "altura_media_m": 14.4,
+    "altura_mediana_m": 15.8,
+    "altura_p90_m": 18.5,
+    "altura_max_m": 20.8,
+    "fraccion_sobre_vuelo": 0.0
+  },
+  "simulador": {
+    "ms_por_paso": 658,
+    "termino_por_colision": false,
+    "receptores": 10,
+    "receptores_x": [
+      -543,
+      739
+    ],
+    "receptores_y": [
+      -654,
+      440
+    ],
+    "sinr_db_media": 7.8
+  }
+}

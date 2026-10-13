@@ -5,8 +5,12 @@ Propulsión: Zeng, Xu & Zhang (2019), "Energy Minimization for Wireless
 Communication With Rotary-Wing UAV", IEEE Trans. Wireless Commun., 18(4).
 Vuelo a altura fija: solo interviene la velocidad horizontal. Las pequeñas
 correcciones de altura del control PI (< 3 m) no se contabilizan.
-Comunicación: potencia de transmisión total de la estación base (la del
-simulador) + potencia de circuito.
+Comunicación: modelo lineal de consumo de estaciones base del proyecto EARTH
+(Auer et al., 2011, IEEE Wireless Communications 18(5)):
+    P_comm = P0_bs + delta_p * P_tx
+con los parámetros de una celda pico (P0_bs = 6,8 W, delta_p = 4,0; potencia
+máxima 0,13 W). La potencia de transmisión es la que usa el trazador de rayos
+(20 dBm = 0,1 W); envs.py la lee del simulador.
 
 Física pura: no depende de Gymnasium ni del simulador.
 """
@@ -32,8 +36,10 @@ class UAVParams:
     d0: float = 0.6        # razón de arrastre del fuselaje
     k: float = 0.1         # corrección de potencia inducida
     delta: float = 0.012   # coeficiente de arrastre del perfil
-    P_tx: float = 1.0      # potencia de transmisión total [W]; envs.py la toma del escenario
-    P_circ: float = 5.0    # potencia de circuito [W] (PROVISORIO: justificar)
+    P_tx: float = 0.1      # potencia de transmisión total [W]; envs.py la lee del trazador
+    bs_P0: float = 6.8     # consumo fijo de la estación base [W] (EARTH, celda pico)
+    bs_delta_p: float = 4.0  # pendiente de la potencia de salida (EARTH, celda pico);
+                             # incluye la eficiencia del amplificador
 
     @property
     def P0(self) -> float:
@@ -65,8 +71,14 @@ def propulsion_power(V: float, p: UAVParams) -> float:
 
 
 def communication_power(p: UAVParams) -> float:
-    """Potencia de comunicación [W]."""
-    return p.P_tx + p.P_circ
+    """Potencia que consume la estación base del UAV [W] (modelo EARTH):
+    consumo fijo + delta_p veces la potencia radiada."""
+    return p.bs_P0 + p.bs_delta_p * p.P_tx
+
+
+def hover_step_energy(p: UAVParams, dt: float) -> float:
+    """Energía [J] de un paso en vuelo estacionario (propulsión + comunicación)."""
+    return (p.P_hover + communication_power(p)) * dt
 
 
 def step_energy(xy_prev, xy_curr, dt: float, p: UAVParams):

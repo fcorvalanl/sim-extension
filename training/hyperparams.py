@@ -55,7 +55,10 @@ HYPERPARAMS = {
 # DESCONTADOS (gamma = 0,99) de episodios de 300 pasos, que es donde
 # morl-baselines evalúa el frente: [eficiencia espectral, -energía normalizada].
 # Peor caso: SE = 0, y vuelo estacionario todo el episodio:
-#   -1,0356 x suma(0,99^t, t < 300) = -1,0356 x 95,1 = -98,5  ->  se usa -100.
+#   Energía normalizada por paso en hover: (168,48 + 7,2) / 168,48 = 1,0427          ====> EXPLICAR MEJOR
+#   (propulsión + comunicación EARTH con 20 dBm, dividido por E_ref = P_hover * dt)
+#   -1,0427 x suma(0,99^t, t < 300) = -1,0427 x 95,1 = -99,2  ->  se usa -100.
+#   Válido mientras la comunicación no supere ~8,7 W; si la supera, bajar REF_POINT.
 # Si cambia gamma de algún agente multiobjetivo, hay que recalcularlo.
 REF_POINT = [0.0, -100.0]
  

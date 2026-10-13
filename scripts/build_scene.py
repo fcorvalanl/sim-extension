@@ -290,7 +290,7 @@ def main():
     write_xml(out / "scene.xml", set(meshes) | {cfg["material_ground"]}, shapes,
               cfg["material_thickness_m"])
 
-    # Salidas para la evacuación y para la tesis
+    # Salidas para la evacuación
     proj["osm_key"] = proj["element"].astype(str) + "/" + proj["id"].astype(str)
     proj[["osm_key", "height_m", "height_source", "material", "building", "geometry"]].to_file(
         out / "buildings_local.geojson", driver="GeoJSON")

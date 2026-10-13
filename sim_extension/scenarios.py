@@ -64,7 +64,7 @@ class Scenario:
     dt: float = 1.0                    # duración de un paso [s]
     max_steps: int = 300               # pasos por episodio (300 s de vuelo)
     v_max: float = 10.0                # rapidez máxima comandada [m/s] (validada en modo 6)
-    tx_power_dbm: float = 30.0
+    tx_power_dbm: float = 20.0
     frequency_mhz: float = 3500.0
     bandwidth_hz: float = 20e6
     rx_positions: Optional[list] = None   # None = las que genere el simulador o el wrapper
@@ -77,6 +77,10 @@ class Scenario:
 AREA_1KM = (-500.0, 500.0, -500.0, 500.0)    # área de servicio común de los escenarios propios
 
 SCENARIOS = {
+    # Solo verificación (trayectorias, evaluación en otra escena); no es escenario experimental.
+    "simple_street_canyon": Scenario(name="simple_street_canyon", scene_name="simple_street_canyon",
+                              altitude=100.0),
+    
     # Escena de desarrollo y validación (Sionna). 100 m: menor altura sin colisiones.
     "urban": Scenario(name="urban", scene_name="munich", altitude=100.0),
 

@@ -1,0 +1,14 @@
+{
+  "name": "usach_autores",
+  "output_dir": "data/scenes/usach_autores",
+  "scene_xml": "../Environment-drones/Mapas-Sionna/xx-aaa.xml",
+  "projection": "tmerc",
+  "origin_lat": -33.4479271,
+  "origin_lon": -70.6854952,
+  "origin_source": "Estimado con scripts/align_scene.py: 114 edificios con nombre, residuo mediano 1,08 m",
+  "center_lat": -33.449694,
+  "center_lon": -70.683306,
+  "center_dms": "33°26'58.9\"S 70°40'59.9\"W",
+  "side_m": 1000,
+  "safe_zones_geojson": "data/scenes/usach/safe_zones.geojson"
+}
