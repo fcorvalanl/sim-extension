@@ -1,0 +1,111 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1791117461.497744    7583 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+pybullet build time: Jan 29 2025 23:17:20
+[I 2026-10-04 09:37:46,487] A new study created in Journal with name: dqn_urban
+I0000 00:00:1791117466.558870    7583 gpu_device.cc:2043] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 1965 MB memory:  -> device: 0, name: NVIDIA GeForce GTX 1650, pci bus id: 0000:05:00.0, compute capability: 7.5
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+Using cuda device
+Wrapping the env in a DummyVecEnv.
+Logging to tuning_smoke/urban/dqn/trial0/tb/DQN_1
+W0000 00:00:1791117483.074957    7583 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: cond/then/_0/cond/StatefulPartitionedCall/cond_1/branch_executed/_368
+I0000 00:00:1791117484.108931    7699 cuda_solvers.cc:175] Creating GpuSolver handles for stream 0x1d1575f0
+W0000 00:00:1791117487.279597    7583 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: assert_equal_22/Assert/AssertGuard/branch_executed/_341
+W0000 00:00:1791117600.381375    7583 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: assert_less_equal_1/Assert/AssertGuard/branch_executed/_97
+----------------------------------
+| rollout/            |          |
+|    ep_len_mean      | 30       |
+|    ep_rew_mean      | 59.1     |
+|    exploration_rate | 0.05     |
+| time/               |          |
+|    episodes         | 4        |
+|    fps              | 0        |
+|    time_elapsed     | 235      |
+|    total_timesteps  | 120      |
+| train/              |          |
+|    learning_rate    | 3.77e-05 |
+|    loss             | 1.27     |
+|    n_updates        | 17       |
+----------------------------------
+----------------------------------
+| rollout/            |          |
+|    ep_len_mean      | 30       |
+|    ep_rew_mean      | 63.4     |
+|    exploration_rate | 0.05     |
+| time/               |          |
+|    episodes         | 8        |
+|    fps              | 0        |
+|    time_elapsed     | 463      |
+|    total_timesteps  | 240      |
+| train/              |          |
+|    learning_rate    | 3.77e-05 |
+|    loss             | 1.64     |
+|    n_updates        | 47       |
+----------------------------------
+[I 2026-10-04 09:49:05,767] Trial 0 finished with value: 1.2976551159938015 and parameters: {'learning_rate': 3.7696800192303694e-05, 'exploration_fraction': 0.11123971018437451, 'target_update_interval': 500}. Best is trial 0 with value: 1.2976551159938015.
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+Using cuda device
+Wrapping the env in a DummyVecEnv.
+Logging to tuning_smoke/urban/dqn/trial1/tb/DQN_1
+W0000 00:00:1791118150.107695    7583 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: assert_non_negative_1/assert_less_equal/Assert/AssertGuard/branch_executed/_77
+W0000 00:00:1791118307.337632    7583 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: assert_non_negative_1/assert_less_equal/Assert/AssertGuard/branch_executed/_77
+----------------------------------
+| rollout/            |          |
+|    ep_len_mean      | 30       |
+|    ep_rew_mean      | 69.5     |
+|    exploration_rate | 0.05     |
+| time/               |          |
+|    episodes         | 4        |
+|    fps              | 0        |
+|    time_elapsed     | 247      |
+|    total_timesteps  | 120      |
+| train/              |          |
+|    learning_rate    | 7.47e-05 |
+|    loss             | 1.73     |
+|    n_updates        | 17       |
+----------------------------------
+----------------------------------
+| rollout/            |          |
+|    ep_len_mean      | 30       |
+|    ep_rew_mean      | 68.3     |
+|    exploration_rate | 0.05     |
+| time/               |          |
+|    episodes         | 8        |
+|    fps              | 0        |
+|    time_elapsed     | 433      |
+|    total_timesteps  | 240      |
+| train/              |          |
+|    learning_rate    | 7.47e-05 |
+|    loss             | 1.56     |
+|    n_updates        | 47       |
+----------------------------------
+[I 2026-10-04 09:59:27,570] Trial 1 finished with value: 1.9980780879140938 and parameters: {'learning_rate': 7.473994307167863e-05, 'exploration_fraction': 0.3089978724418172, 'target_update_interval': 1000}. Best is trial 1 with value: 1.9980780879140938.
+Mejor intento #1: valor = 1.9981 | {'learning_rate': 7.473994307167863e-05, 'exploration_fraction': 0.3089978724418172, 'target_update_interval': 1000}
+Intentos por estado: {'COMPLETE': 2}
+Guardado en tuning_smoke/dqn_best.json
+argv[0]=
+argv[0]=
+argv[0]=
+argv[0]=

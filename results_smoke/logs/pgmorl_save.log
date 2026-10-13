@@ -1,0 +1,684 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1791064865.191200   11422 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+pybullet build time: Jan 29 2025 23:17:20
+I0000 00:00:1791064868.996660   11422 gpu_device.cc:2043] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 1885 MB memory:  -> device: 0, name: NVIDIA GeForce GTX 1650, pci bus id: 0000:05:00.0, compute capability: 7.5
+wandb: Tracking run with wandb version 0.30.0
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/florencia/Documentos/cosas/tesis/codigo/sim-extension/wandb/offline-run-20261003_190111-28nhhd3t
+wandb: View this run in the terminal with `wandb leet`
+wandb: Detected [agents] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai
+W0000 00:00:1791064885.174332   11422 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: cond/then/_0/cond/StatefulPartitionedCall/assert_less_equal_1/Assert/AssertGuard/branch_executed/_271
+I0000 00:00:1791064886.124909   11512 cuda_solvers.cc:175] Creating GpuSolver handles for stream 0x41c8e6e0
+W0000 00:00:1791064889.358710   11422 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: assert_equal_22/Assert/AssertGuard/branch_executed/_341
+W0000 00:00:1791065964.231371   11422 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: cond_1/branch_executed/_194
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+Warmup phase - sampled weights: [[0.  1. ]
+ [0.2 0.8]
+ [0.4 0.6]
+ [0.6 0.4]
+ [0.8 0.2]
+ [1.  0. ]]
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+Current pareto archive:
+[array([ 49.421906, -23.210638], dtype=float32)]
+Warmup iteration #0, global step: 0
+Episode infos:
+Steps: 30, Time: 38.244549
+Total Reward: [ 20.937752 -21.23624 ], Discounted: [ 20.091602 -20.31967 ]
+Scalarized Reward: -21.23624038696289, Discounted: -20.319669723510742
+Episode infos:
+Steps: 30, Time: 39.584863
+Total Reward: [ 1.2896688 -3.0481935], Discounted: [ 1.0972362 -2.686381 ]
+Scalarized Reward: -3.0481934547424316, Discounted: -2.6863811016082764
+SPS: 0
+Worker 0 - Global step: 64
+Episode infos:
+Steps: 30, Time: 35.814545
+Total Reward: [ 3.120348  -1.9316294], Discounted: [ 2.7488666 -1.6919851]
+Scalarized Reward: -0.9212339520454407, Discounted: -0.8038147687911987
+Episode infos:
+Steps: 30, Time: 35.599934
+Total Reward: [ 0.7026207 -1.5646094], Discounted: [ 0.6106795 -1.3653933]
+Scalarized Reward: -1.1111633777618408, Discounted: -0.9701787233352661
+SPS: 0
+Worker 1 - Global step: 128
+Episode infos:
+Steps: 30, Time: 35.453547
+Total Reward: [ 2.709465  -1.4754292], Discounted: [ 2.3757443 -1.2842228]
+Scalarized Reward: 0.1985284686088562, Discounted: 0.1797640323638916
+Episode infos:
+Steps: 30, Time: 35.370306
+Total Reward: [ 0.6863307 -1.3044298], Discounted: [ 0.6095498 -1.1383168]
+Scalarized Reward: -0.5081256628036499, Discounted: -0.43917012214660645
+SPS: 0
+Worker 2 - Global step: 192
+Episode infos:
+Steps: 30, Time: 36.243337
+Total Reward: [ 1.954169  -1.1963307], Discounted: [ 1.7004111 -1.036366 ]
+Scalarized Reward: 0.6939691305160522, Discounted: 0.6057003736495972
+Episode infos:
+Steps: 30, Time: 35.802863
+Total Reward: [ 0.81054986 -1.2091742 ], Discounted: [ 0.6867453 -1.0534121]
+Scalarized Reward: 0.0026602745056152344, Discounted: -0.009317666292190552
+SPS: 0
+Worker 3 - Global step: 256
+Episode infos:
+Steps: 30, Time: 36.475202
+Total Reward: [ 1.783005  -1.1428115], Discounted: [ 1.5470674 -0.9912566]
+Scalarized Reward: 1.1978416442871094, Discounted: 1.0394026041030884
+Episode infos:
+Steps: 30, Time: 36.337385
+Total Reward: [ 0.43829763 -1.1637117 ], Discounted: [ 0.38213876 -1.0101374 ]
+Scalarized Reward: 0.11789578199386597, Discounted: 0.10368351638317108
+SPS: 0
+Worker 4 - Global step: 320
+Episode infos:
+Steps: 30, Time: 35.739449
+Total Reward: [ 1.61343   -1.1836523], Discounted: [ 1.4198804 -1.0266755]
+Scalarized Reward: 1.6134300231933594, Discounted: 1.4198803901672363
+Episode infos:
+Steps: 30, Time: 35.71378
+Total Reward: [ 0.69445753 -1.1937803 ], Discounted: [ 0.5924343 -1.0354363]
+Scalarized Reward: 0.6944575309753418, Discounted: 0.592434287071228
+SPS: 0
+Worker 5 - Global step: 384
+Current pareto archive:
+[array([ 49.421906, -23.210638], dtype=float32), array([ 50.51253 , -24.128962], dtype=float32)]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+Agent #0 - weights [0. 1.]
+current eval: [ 50.51253  -24.128962] - estimated next: [ 50.96001594 -23.7292448 ] - deltas [0.44748466 0.39971676]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+Agent #1 - weights [0. 1.]
+current eval: [ 49.421906 -23.210638] - estimated next: [ 49.77021448 -22.8137598 ] - deltas [0.34830896 0.39687825]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+Agent #2 - weights [0.8 0.2]
+current eval: [ 49.421906 -23.210638] - estimated next: [ 49.77021448 -23.47528806] - deltas [ 0.34830896 -0.26465001]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+Agent #3 - weights [0.7 0.3]
+current eval: [ 50.51253  -24.128962] - estimated next: [ 50.96001594 -23.98560091] - deltas [0.44748466 0.14336065]wandb: 
+wandb: Run history:
+wandb:                     charts/SPS ▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: charts/evolutionary_generation ▁
+wandb: charts/evolutionary_iterations ▁
+wandb:       charts/warmup_iterations ▁
+wandb:          charts_0/episode_time ▅█▁▁
+wandb:         charts_0/learning_rate ▁▁
+wandb: charts_0/timesteps_per_episode ▁▁▁▁
+wandb:          charts_1/episode_time ▃▁▂█
+wandb:         charts_1/learning_rate ▁▁
+wandb: charts_1/timesteps_per_episode ▁▁▁▁
+wandb:                           +133 ...
+wandb: 
+wandb: Run summary:
+wandb:                     charts/SPS 0
+wandb: charts/evolutionary_generation 1
+wandb: charts/evolutionary_iterations 0
+wandb:       charts/warmup_iterations 1
+wandb:          charts_0/episode_time 36.56933
+wandb:         charts_0/learning_rate 0.0003
+wandb: charts_0/timesteps_per_episode 30
+wandb:          charts_1/episode_time 36.48983
+wandb:         charts_1/learning_rate 0.0003
+wandb: charts_1/timesteps_per_episode 30
+wandb:                           +133 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/florencia/Documentos/cosas/tesis/codigo/sim-extension/wandb/offline-run-20261003_190111-28nhhd3t
+wandb: Find logs at: ./wandb/offline-run-20261003_190111-28nhhd3t/logs
+
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+Agent #4 - weights [0.7 0.3]
+current eval: [ 49.421906 -23.210638] - estimated next: [ 49.77021448 -23.06849274] - deltas [0.34830896 0.1421453 ]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [49.421906 23.210638]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [50.51253  24.128962]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [50.51253  24.128962]
+Agent #5 - weights [0.90000004 0.1       ]
+current eval: [ 49.421906 -23.210638] - estimated next: [ 49.77021448 -23.65767847] - deltas [ 0.34830896 -0.44704043]
+Evolutionary generation #1
+Evolutionary iteration #0
+Episode infos:
+Steps: 30, Time: 36.379134
+Total Reward: [ 1.6425827 -1.1484782], Discounted: [ 1.4371024 -0.9979865]
+Scalarized Reward: -1.1484781503677368, Discounted: -0.9979864954948425
+Episode infos:
+Steps: 30, Time: 36.569328
+Total Reward: [ 0.8861026 -1.1988682], Discounted: [ 0.7761912 -1.0365213]
+Scalarized Reward: -1.1988681554794312, Discounted: -1.036521315574646
+SPS: 0
+Worker 0 - Global step: 448
+Episode infos:
+Steps: 30, Time: 35.764915
+Total Reward: [ 1.7493409 -1.1977259], Discounted: [ 1.52617   -1.0403634]
+Scalarized Reward: -1.1977258920669556, Discounted: -1.0403634309768677
+Episode infos:
+Steps: 30, Time: 36.489833
+Total Reward: [ 1.3770878 -1.1926366], Discounted: [ 1.2108992 -1.0389229]
+Scalarized Reward: -1.1926366090774536, Discounted: -1.038922905921936
+SPS: 0
+Worker 1 - Global step: 512
+Episode infos:
+Steps: 30, Time: 36.336631
+Total Reward: [ 1.5656793 -1.2128602], Discounted: [ 1.3560848 -1.0516247]
+Scalarized Reward: 1.0099713802337646, Discounted: 0.8745428919792175
+Episode infos:
+Steps: 30, Time: 36.128386
+Total Reward: [ 1.1594546 -1.2780013], Discounted: [ 1.0090854 -1.1098455]
+Scalarized Reward: 0.6719633936882019, Discounted: 0.5852991938591003
+SPS: 0
+Worker 2 - Global step: 576
+Episode infos:
+Steps: 30, Time: 36.209691
+Total Reward: [ 1.7670625 -1.2479887], Discounted: [ 1.5328938 -1.0830426]
+Scalarized Reward: 0.8625470995903015, Discounted: 0.7481127977371216
+Episode infos:
+Steps: 30, Time: 36.225837
+Total Reward: [ 1.7005343 -1.2483983], Discounted: [ 1.4835253 -1.0835358]
+Scalarized Reward: 0.815854549407959, Discounted: 0.7134069204330444
+SPS: 0
+Worker 3 - Global step: 640
+Episode infos:
+Steps: 30, Time: 36.145118
+Total Reward: [ 1.3988607 -1.2814813], Discounted: [ 1.2160184 -1.1082015]
+Scalarized Reward: 0.5947580337524414, Discounted: 0.5187524557113647
+Episode infos:
+Steps: 30, Time: 36.207933
+Total Reward: [ 1.5839155 -1.3261428], Discounted: [ 1.3842019 -1.1534785]
+Scalarized Reward: 0.7108979225158691, Discounted: 0.622897744178772
+SPS: 0
+Worker 4 - Global step: 704
+Episode infos:
+Steps: 30, Time: 36.198674
+Total Reward: [ 1.6232483 -1.2943244], Discounted: [ 1.4165511 -1.1225234]
+Scalarized Reward: 1.3314911127090454, Discounted: 1.1626436710357666
+Episode infos:
+Steps: 30, Time: 36.072611
+Total Reward: [ 1.2198219 -1.3713825], Discounted: [ 1.0614871 -1.1882588]
+Scalarized Reward: 0.960701584815979, Discounted: 0.836512565612793
+SPS: 0
+Worker 5 - Global step: 768
+Current pareto archive:
+[array([ 49.421906, -23.210638], dtype=float32), array([ 50.51253 , -24.128962], dtype=float32), array([ 50.128803, -23.416313], dtype=float32)]
+Done training!
+PGMORL: guardadas 3 políticas del frente de Pareto, 6 de la población final y la normalización de observaciones en results_smoke/urban/pgmorl/seed0
+argv[0]=
+argv[0]=
+argv[0]=

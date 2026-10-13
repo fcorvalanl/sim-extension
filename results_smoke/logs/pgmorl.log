@@ -1,0 +1,49 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1790889158.086315   19527 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+pybullet build time: Jan 29 2025 23:17:20
+I0000 00:00:1790889163.027328   19527 gpu_device.cc:2043] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 2013 MB memory:  -> device: 0, name: NVIDIA GeForce GTX 1650, pci bus id: 0000:05:00.0, compute capability: 7.5
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+argv[0]=
+Traceback (most recent call last):
+  File "/home/florencia/Documentos/cosas/tesis/codigo/venv/lib/python3.11/site-packages/gymnasium/envs/registration.py", line 735, in make
+    env = env_creator(**env_spec_kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: make_env() got an unexpected keyword argument 'render_mode'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/florencia/Documentos/cosas/tesis/codigo/sim-extension/training/train.py", line 69, in <module>
+    main()
+  File "/home/florencia/Documentos/cosas/tesis/codigo/sim-extension/training/train.py", line 59, in main
+    agent = build_multi(args.algo, args.scenario, hp, args.seed, REF_POINT,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/florencia/Documentos/cosas/tesis/codigo/sim-extension/training/agents.py", line 111, in build_multi
+    return PGMORL(env_id=env_id(scenario, multi=True, smoke=smoke),
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/florencia/Documentos/cosas/tesis/codigo/venv/lib/python3.11/site-packages/morl_baselines/multi_policy/pgmorl/pgmorl.py", line 527, in __init__
+    self.env = mo_gym.wrappers.vector.MOSyncVectorEnv(envs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/florencia/Documentos/cosas/tesis/codigo/venv/lib/python3.11/site-packages/mo_gymnasium/wrappers/vector/wrappers.py", line 67, in __init__
+    SyncVectorEnv.__init__(self, env_fns, copy=copy)
+  File "/home/florencia/Documentos/cosas/tesis/codigo/venv/lib/python3.11/site-packages/gymnasium/vector/sync_vector_env.py", line 96, in __init__
+    self.envs = [env_fn() for env_fn in env_fns]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/florencia/Documentos/cosas/tesis/codigo/venv/lib/python3.11/site-packages/gymnasium/vector/sync_vector_env.py", line 96, in <listcomp>
+    self.envs = [env_fn() for env_fn in env_fns]
+                 ^^^^^^^^
+  File "/home/florencia/Documentos/cosas/tesis/codigo/venv/lib/python3.11/site-packages/morl_baselines/single_policy/ser/mo_ppo.py", line 123, in thunk
+    env = mo_gym.make(env_id, render_mode="rgb_array")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/florencia/Documentos/cosas/tesis/codigo/venv/lib/python3.11/site-packages/mo_gymnasium/utils.py", line 22, in make
+    return gym.make(env_name, disable_env_checker=disable_env_checker, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/florencia/Documentos/cosas/tesis/codigo/venv/lib/python3.11/site-packages/gymnasium/envs/registration.py", line 747, in make
+    raise type(e)(
+TypeError: make_env() got an unexpected keyword argument 'render_mode' was raised from the environment creator for SimExt-Urban-MO-Smoke-v0 with kwargs ({'scenario': 'urban', 'reward': 'vector', 'max_steps': 30, 'render_mode': 'rgb_array'})

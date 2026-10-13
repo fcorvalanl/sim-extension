@@ -1,0 +1,14 @@
+{
+  "algo": "envelope",
+  "scenario": "urban",
+  "tune_steps": 300,
+  "best_value": 2620.685176889913,
+  "best_trial": 0,
+  "params": {
+    "learning_rate": 1.7535809330593216e-05,
+    "target_net_update_freq": 1000
+  },
+  "trials": {
+    "COMPLETE": 2
+  }
+}

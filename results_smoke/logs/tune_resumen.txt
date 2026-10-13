@@ -1,0 +1,17 @@
+Búsqueda de prueba: dom 04 oct 2026 09:37:39 -03
+=== dqn: inicio 09:37:39 ===
+=== dqn: fin 09:59:30, código de salida 0 ===
+    Mejor intento #1: valor = 1.9981 | {'learning_rate': 7.473994307167863e-05, 'exploration_fraction': 0.3089978724418172, 'target_update_interval': 1000}
+    Intentos por estado: {'COMPLETE': 2}
+=== ppo: inicio 09:59:30 ===
+=== ppo: fin 10:21:47, código de salida 0 ===
+    Mejor intento #0: valor = 1.1973 | {'learning_rate': 1.4614945627903865e-05, 'n_steps': 512, 'ent_coef': 0.001}
+    Intentos por estado: {'COMPLETE': 2}
+=== envelope: inicio 10:21:47 ===
+=== envelope: fin 10:50:23, código de salida 0 ===
+    Mejor intento #0: valor = 2620.6852 | {'learning_rate': 1.7535809330593216e-05, 'target_net_update_freq': 1000}
+    Intentos por estado: {'COMPLETE': 2}
+=== pgmorl: inicio 10:50:23 ===
+=== pgmorl: fin 13:37:18, código de salida 0 ===
+    Mejor intento #0: valor = 215.2768 | {'learning_rate': 0.0003377117979456172, 'ent_coef': 0.01}
+    Intentos por estado: {'COMPLETE': 2}

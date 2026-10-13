@@ -1,0 +1,121 @@
+{
+  "algo": "pgmorl",
+  "scenario": "urban",
+  "train_seed": 0,
+  "eval_seeds": [
+    10000,
+    10001
+  ],
+  "smoke": true,
+  "objective_space": "[se_mean, -energy_J]",
+  "policies": [
+    {
+      "policy": "frente_0",
+      "weights": [
+        0.20000000298023224,
+        0.800000011920929
+      ],
+      "summary": {
+        "se_mean": 1.0862050027734778,
+        "energy_J": 5232.05530403894,
+        "ratio": 1.049351820771958,
+        "se_mean_std": 0.5282019028214524,
+        "energy_J_std": 0.028912670770750992,
+        "ratio_std": 0.5102852926056435
+      },
+      "episodes": [
+        {
+          "seed": 10000,
+          "receivers_hash": "6d4fb168",
+          "steps": 30,
+          "collided": false,
+          "se_mean": 0.5580030999520255,
+          "energy_J": 5232.084216709711,
+          "ratio": 0.5390665281663145
+        },
+        {
+          "seed": 10001,
+          "receivers_hash": "7c2f0ea8",
+          "steps": 30,
+          "collided": false,
+          "se_mean": 1.6144069055949302,
+          "energy_J": 5232.026391368169,
+          "ratio": 1.5596371133776015
+        }
+      ]
+    },
+    {
+      "policy": "frente_1",
+      "weights": [
+        0.4000000059604645,
+        0.6000000238418579
+      ],
+      "summary": {
+        "se_mean": 1.0588814914219342,
+        "energy_J": 5229.379204480656,
+        "ratio": 1.0232929788103897,
+        "se_mean_std": 0.5286923955152286,
+        "energy_J_std": 1.8752052717081824,
+        "ratio_std": 0.5106477751402799
+      },
+      "episodes": [
+        {
+          "seed": 10000,
+          "receivers_hash": "6d4fb168",
+          "steps": 30,
+          "collided": false,
+          "se_mean": 0.5301890959067057,
+          "energy_J": 5227.503999208948,
+          "ratio": 0.5126452036701099
+        },
+        {
+          "seed": 10001,
+          "receivers_hash": "7c2f0ea8",
+          "steps": 30,
+          "collided": false,
+          "se_mean": 1.587573886937163,
+          "energy_J": 5231.254409752364,
+          "ratio": 1.5339407539506698
+        }
+      ]
+    },
+    {
+      "policy": "frente_2",
+      "weights": [
+        1.0,
+        0.0
+      ],
+      "summary": {
+        "se_mean": 1.1432632053543026,
+        "energy_J": 5228.7117016098655,
+        "ratio": 1.1050180709395285,
+        "se_mean_std": 0.46928110894614417,
+        "energy_J_std": 1.8384327430908343,
+        "ratio_std": 0.45325932085923754
+      },
+      "episodes": [
+        {
+          "seed": 10000,
+          "receivers_hash": "6d4fb168",
+          "steps": 30,
+          "collided": false,
+          "se_mean": 0.6739820964081584,
+          "energy_J": 5226.873268866774,
+          "ratio": 0.6517587500802909
+        },
+        {
+          "seed": 10001,
+          "receivers_hash": "7c2f0ea8",
+          "steps": 30,
+          "collided": false,
+          "se_mean": 1.6125443143004468,
+          "energy_J": 5230.550134352956,
+          "ratio": 1.558277391798766
+        }
+      ]
+    }
+  ],
+  "pareto_indices": [
+    2
+  ]
+}

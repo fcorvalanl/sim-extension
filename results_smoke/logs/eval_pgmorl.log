@@ -1,0 +1,21 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1791069909.448748   14798 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+pybullet build time: Jan 29 2025 23:17:20
+I0000 00:00:1791069912.838276   14798 gpu_device.cc:2043] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 2066 MB memory:  -> device: 0, name: NVIDIA GeForce GTX 1650, pci bus id: 0000:05:00.0, compute capability: 7.5
+W0000 00:00:1791069926.145186   14798 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: cond/then/_0/cond/StatefulPartitionedCall/cond_2/branch_executed/_391
+I0000 00:00:1791069927.084806   14869 cuda_solvers.cc:175] Creating GpuSolver handles for stream 0x427b1e80
+W0000 00:00:1791069930.036722   14798 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: assert_equal_30/Assert/AssertGuard/branch_executed/_351
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+pgmorl: 3 política(s) x 2 episodio(s)
+  frente_0                     SE = 1.135 bps/Hz | E = 5.23 kJ | razón = 1.1 | 67 s
+  frente_1                     SE = 1.121 bps/Hz | E = 5.23 kJ | razón = 1.1 | 53 s
+  frente_2                     SE = 1.121 bps/Hz | E = 5.23 kJ | razón = 1.1 | 53 s
+Frente no dominado: 2 de 3 políticas
+Guardado en results_smoke/urban/pgmorl/seed0/evaluation.json
+argv[0]=

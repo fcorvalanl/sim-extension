@@ -1,0 +1,15 @@
+Escenario: urban | entrenamientos: 4
+Normalización: SE [1.066, 1.246] bps/Hz | energía [4.02, 5.23] kJ
+
+agente     n      hipervolumen     dist. utópico
+dqn        1   0.0484 ± 0.0000   1.1744 ± 0.0000
+ppo        1   0.0501 ± 0.0000   1.1658 ± 0.0000
+envelope   1   1.1933 ± 0.0000   0.0287 ± 0.0000
+pgmorl     1   0.0548 ± 0.0000   1.1485 ± 0.0000
+
+DQN semilla 0: dominado por Envelope 1/1, por PGMORL 1/1, por el frente MORL conjunto: sí
+PPO semilla 0: dominado por Envelope 1/1, por PGMORL 1/1, por el frente MORL conjunto: sí
+
+Aviso: con 1 semilla(s) por agente, no se pueden hacer pruebas estadísticas. Se recomiendan al menos 5.
+
+Tablas y figura en analysis_smoke/urban/

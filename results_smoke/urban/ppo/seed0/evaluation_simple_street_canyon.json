@@ -1,0 +1,50 @@
+{
+  "algo": "ppo",
+  "scenario": "simple_street_canyon",
+  "trained_on": "urban",
+  "max_steps": 60,
+  "train_seed": 0,
+  "eval_seeds": [
+    10000,
+    10001
+  ],
+  "smoke": true,
+  "objective_space": "[se_mean, -energy_J]",
+  "policies": [
+    {
+      "policy": "unica",
+      "weights": null,
+      "summary": {
+        "se_mean": 5.729750841582122,
+        "energy_J": 10537.765400822984,
+        "ratio": 5.4966459196971424,
+        "se_mean_std": 0.19392420350588147,
+        "energy_J_std": 0.05315120984323585,
+        "ratio_std": 0.1860624280886567
+      },
+      "episodes": [
+        {
+          "seed": 10000,
+          "receivers_hash": "84080f08",
+          "steps": 60,
+          "collided": false,
+          "se_mean": 5.535826638076241,
+          "energy_J": 10537.818552032828,
+          "ratio": 5.310583491608486
+        },
+        {
+          "seed": 10001,
+          "receivers_hash": "f85436c5",
+          "steps": 60,
+          "collided": false,
+          "se_mean": 5.923675045088004,
+          "energy_J": 10537.712249613141,
+          "ratio": 5.682708347785799
+        }
+      ]
+    }
+  ],
+  "pareto_indices": [
+    0
+  ]
+}

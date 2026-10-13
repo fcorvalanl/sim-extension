@@ -1,0 +1,1153 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1791151731.005222   11159 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+pybullet build time: Jan 29 2025 23:17:20
+I0000 00:00:1791151734.389653   11159 gpu_device.cc:2043] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 2045 MB memory:  -> device: 0, name: NVIDIA GeForce GTX 1650, pci bus id: 0000:05:00.0, compute capability: 7.5
+wandb: Tracking run with wandb version 0.30.0
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/florencia/Documentos/cosas/tesis/codigo/sim-extension/wandb/offline-run-20261004_190857-5uw8xye3
+wandb: View this run in the terminal with `wandb leet`
+wandb: Detected [agents] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai
+W0000 00:00:1791151750.537692   11159 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: cond/then/_0/cond/StatefulPartitionedCall/cond_3/branch_executed/_475
+I0000 00:00:1791151751.528989   11225 cuda_solvers.cc:175] Creating GpuSolver handles for stream 0x418c8f40
+W0000 00:00:1791151754.762003   11159 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: assert_non_negative_1/assert_less_equal/Assert/AssertGuard/branch_executed/_77
+W0000 00:00:1791151986.409098   11159 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: assert_less_equal_1/Assert/AssertGuard/branch_executed/_97
+Hiperparámetros ajustados desde tuning_smoke/pgmorl_best.json: {'learning_rate': 0.0003377117979456172, 'ent_coef': 0.01}
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+Warmup phase - sampled weights: [[0.  1. ]
+ [0.2 0.8]
+ [0.4 0.6]
+ [0.6 0.4]
+ [0.8 0.2]
+ [1.  0. ]]
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+Current pareto archive:
+[array([ 33.9741  , -23.186693], dtype=float32), array([ 70.548325, -23.940176], dtype=float32)]
+Warmup iteration #0, global step: 0
+Episode infos:
+Steps: 30, Time: 38.5775
+Total Reward: [ 20.62376  -21.078022], Discounted: [ 19.819798 -20.175783]
+Scalarized Reward: -21.078022003173828, Discounted: -20.175783157348633
+Episode infos:
+Steps: 30, Time: 35.072821
+Total Reward: [ 1.6670665 -3.0120597], Discounted: [ 1.4760193 -2.643389 ]
+Scalarized Reward: -3.0120596885681152, Discounted: -2.6433889865875244
+SPS: 0
+Worker 0 - Global step: 64
+Episode infos:
+Steps: 30, Time: 35.829404
+Total Reward: [ 3.1907268 -2.0221426], Discounted: [ 2.810169  -1.7643063]
+Scalarized Reward: -0.9795687794685364, Discounted: -0.8494111895561218
+Episode infos:
+Steps: 30, Time: 35.049818
+Total Reward: [ 0.94942915 -1.6119783 ], Discounted: [ 0.8381885 -1.39963  ]
+Scalarized Reward: -1.0996967554092407, Discounted: -0.9520663022994995
+SPS: 0
+Worker 1 - Global step: 128
+Episode infos:
+Steps: 30, Time: 35.526106
+Total Reward: [ 1.9513521 -1.3523953], Discounted: [ 1.7135017 -1.1756634]
+Scalarized Reward: -0.030896306037902832, Discounted: -0.019997358322143555
+Episode infos:
+Steps: 30, Time: 35.992136
+Total Reward: [ 0.70543826 -1.3342135 ], Discounted: [ 0.5968649 -1.1584862]
+Scalarized Reward: -0.5183528065681458, Discounted: -0.4563458263874054
+SPS: 0
+Worker 2 - Global step: 192
+Episode infos:
+Steps: 30, Time: 35.524314
+Total Reward: [ 2.167828  -1.1711653], Discounted: [ 1.8911858 -1.017636 ]
+Scalarized Reward: 0.8322306871414185, Discounted: 0.7276570796966553
+Episode infos:
+Steps: 30, Time: 35.747517
+Total Reward: [ 0.6360066 -1.1996853], Discounted: [ 0.54507375 -1.0404177 ]
+Scalarized Reward: -0.09827014803886414, Discounted: -0.08912283182144165
+SPS: 0
+Worker 3 - Global step: 256
+Episode infos:
+Steps: 30, Time: 35.591391
+Total Reward: [ 1.8518968 -1.2162055], Discounted: [ 1.630178  -1.0550725]
+Scalarized Reward: 1.2382763624191284, Discounted: 1.0931278467178345
+Episode infos:
+Steps: 30, Time: 35.233241
+Total Reward: [ 0.7040619 -1.1587594], Discounted: [ 0.6193181 -1.0057847]
+Scalarized Reward: 0.3314976692199707, Discounted: 0.29429757595062256
+SPS: 0
+Worker 4 - Global step: 320
+Episode infos:
+Steps: 30, Time: 35.654949
+Total Reward: [ 1.9426074 -1.1746081], Discounted: [ 1.6803671 -1.0175292]
+Scalarized Reward: 1.9426074028015137, Discounted: 1.680367112159729
+Episode infos:
+Steps: 30, Time: 35.847903
+Total Reward: [ 0.5803732 -1.1615512], Discounted: [ 0.5038658 -1.0063807]
+Scalarized Reward: 0.580373227596283, Discounted: 0.5038657784461975
+SPS: 0
+Worker 5 - Global step: 384
+Current pareto archive:
+[array([ 33.9741  , -23.186693], dtype=float32), array([ 70.548325, -23.940176], dtype=float32), array([ 65.89969 , -23.763628], dtype=float32), array([ 59.5038  , -23.451954], dtype=float32), array([ 38.992264, -23.372292], dtype=float32)]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+Agent #0 - weights [1. 0.]
+current eval: [ 70.548325 -23.940176] - estimated next: [107.49205614 -23.96990083] - deltas [ 3.69437316e+01 -2.97248214e-02]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+Agent #1 - weights [0. 1.]
+current eval: [ 65.89969  -23.763628] - estimated next: [ 95.32754608 -22.8076601 ] - deltas [29.42785736  0.95596791]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+Agent #2 - weights [0. 1.]
+current eval: [ 70.548325 -23.940176] - estimated next: [100.93602234 -22.98184098] - deltas [30.38769775  0.95833503]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+Agent #3 - weights [1. 0.]
+current eval: [ 65.89969  -23.763628] - estimated next: [102.84167827 -23.77120916] - deltas [ 3.69419895e+01 -7.58115474e-03]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+Agent #4 - weights [0.90000004 0.1       ]
+current eval: [ 65.89969  -23.763628] - estimated next: [ 96.65414089 -23.77120914] - deltas [ 3.07544522e+01 -7.58113422e-03]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [65.89969  23.763628]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.1
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.2
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.4
+np.abs(policy_eval): [70.548325 23.940176]
+current_neighb_threshold: 0.8
+np.abs(policy_eval): [70.548325 23.940176]
+Agent #5 - weights [0.90000004 0.1       ]
+current eval: [ 70.548325 -23.940176] - estimated next: [102.05641995 -23.96990081] - deltas [ 3.15080954e+01 -2.97248001e-02]
+Evolutionary generation #1
+Evolutionary iteration #0
+Episode infos:
+Steps: 30, Time: 39.804694
+Total Reward: [ 1.8105724 -1.1335626], Discounted: [ 1.5572128 -0.9837599]
+Scalarized Reward: 1.8105723857879639, Discounted: 1.5572128295898438
+Episode infos:
+Steps: 30, Time: 40.219794
+Total Reward: [ 1.1994364 -1.1271522], Discounted: [ 1.0510607 -0.9803903]
+Scalarized Reward: 1.1994364261627197, Discounted: 1.051060676574707
+SPS: 0
+Worker 0 - Global step: 448
+Episode infos:
+Steps: 30, Time: 36.078621
+Total Reward: [ 1.6350411 -1.2770199], Discounted: [ 1.4303128 -1.1068591]
+Scalarized Reward: -1.2770198583602905, Discounted: -1.1068590879440308
+Episode infos:
+Steps: 30, Time: 35.988159
+Total Reward: [ 1.3268003 -1.2126459], Discounted: [ 1.1666427 -1.0544032]
+Scalarized Reward: -1.2126458883285522, Discounted: -1.0544031858444214
+SPS: 0
+Worker 1 - Global step: 512
+Episode infos:
+Steps: 30, Time: 36.36562
+Total Reward: [ 1.529338 -1.255192], Discounted: [ 1.3324841 -1.0926296]
+Scalarized Reward: -1.2551920413970947, Discounted: -1.0926295518875122
+Episode infos:
+Steps: 30, Time: 36.495574
+Total Reward: [ 0.9371067 -1.2787145], Discounted: [ 0.827781  -1.1074289]
+Scalarized Reward: -1.2787145376205444, Discounted: -1.1074289083480835
+SPS: 0
+Worker 2 - Global step: 576
+Episode infos:
+Steps: 30, Time: 35.606749
+Total Reward: [ 1.7258897 -1.2740713], Discounted: [ 1.507571  -1.1038941]
+Scalarized Reward: 1.7258896827697754, Discounted: 1.5075709819793701
+Episode infos:
+Steps: 30, Time: 35.753259
+Total Reward: [ 1.4267994 -1.2972126], Discounted: [ 1.246386 -1.125493]
+Scalarized Reward: 1.4267994165420532, Discounted: 1.2463860511779785
+SPS: 0
+Worker 3 - Global step: 640
+Episode infos:
+Steps: 30, Time: 36.021247
+Total Reward: [ 1.2871659 -1.2317829], Discounted: [ 1.1207985 -1.0671908]wandb: 
+wandb: Run history:
+wandb:                     charts/SPS ▁▁▁▁▁▁▁▁▁▁▁▁
+wandb: charts/evolutionary_generation ▁
+wandb: charts/evolutionary_iterations ▁
+wandb:       charts/warmup_iterations ▁
+wandb:          charts_0/episode_time ▆▁▇█
+wandb:         charts_0/learning_rate ▁▁
+wandb: charts_0/timesteps_per_episode ▁▁▁▁
+wandb:          charts_1/episode_time ▆▁█▇
+wandb:         charts_1/learning_rate ▁▁
+wandb: charts_1/timesteps_per_episode ▁▁▁▁
+wandb:                           +133 ...
+wandb: 
+wandb: Run summary:
+wandb:                     charts/SPS 0
+wandb: charts/evolutionary_generation 1
+wandb: charts/evolutionary_iterations 0
+wandb:       charts/warmup_iterations 1
+wandb:          charts_0/episode_time 40.21979
+wandb:         charts_0/learning_rate 0.00034
+wandb: charts_0/timesteps_per_episode 30
+wandb:          charts_1/episode_time 35.98816
+wandb:         charts_1/learning_rate 0.00034
+wandb: charts_1/timesteps_per_episode 30
+wandb:                           +133 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/florencia/Documentos/cosas/tesis/codigo/sim-extension/wandb/offline-run-20261004_190857-5uw8xye3
+wandb: Find logs at: ./wandb/offline-run-20261004_190857-5uw8xye3/logs
+
+Scalarized Reward: 1.0352710485458374, Discounted: 0.9019995331764221
+Episode infos:
+Steps: 30, Time: 36.097508
+Total Reward: [ 1.0602583 -1.3082455], Discounted: [ 0.92958575 -1.1378893 ]
+Scalarized Reward: 0.8234078884124756, Discounted: 0.722838282585144
+SPS: 0
+Worker 4 - Global step: 704
+Episode infos:
+Steps: 30, Time: 36.271046
+Total Reward: [ 1.58613   -1.3155226], Discounted: [ 1.383203  -1.1389581]
+Scalarized Reward: 1.2959648370742798, Discounted: 1.1309870481491089
+Episode infos:
+Steps: 30, Time: 36.340927
+Total Reward: [ 1.337062  -1.3696624], Discounted: [ 1.1641238 -1.186701 ]
+Scalarized Reward: 1.0663896799087524, Discounted: 0.9290413856506348
+SPS: 0
+Worker 5 - Global step: 768
+Current pareto archive:
+[array([ 33.9741  , -23.186693], dtype=float32), array([ 38.992264, -23.372292], dtype=float32), array([ 73.68251 , -23.372513], dtype=float32)]
+Done training!
+PGMORL: guardadas 3 políticas del frente de Pareto, 6 de la población final y la normalización de observaciones en results_smoke/urban/pgmorl/seed0
+argv[0]=
+argv[0]=
+argv[0]=

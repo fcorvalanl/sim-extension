@@ -1,0 +1,125 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1790888309.817108   18526 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+pybullet build time: Jan 29 2025 23:17:20
+I0000 00:00:1790888313.869733   18526 gpu_device.cc:2043] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 1984 MB memory:  -> device: 0, name: NVIDIA GeForce GTX 1650, pci bus id: 0000:05:00.0, compute capability: 7.5
+wandb: Tracking run with wandb version 0.30.0
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/florencia/Documentos/cosas/tesis/codigo/sim-extension/wandb/offline-run-20261001_175837-5p7a06r5
+wandb: View this run in the terminal with `wandb leet`
+wandb: Detected [agents] in use.
+wandb: Use W&B Weave for improved LLM call tracing. Install Weave with `pip install weave` then add `import weave` to the top of your script.
+wandb: For more information, check out the docs at: https://weave-docs.wandb.ai
+W0000 00:00:1790888330.002621   18526 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: cond/then/_0/cond/StatefulPartitionedCall/cond_2/branch_executed/_391
+I0000 00:00:1790888331.018844   18596 cuda_solvers.cc:175] Creating GpuSolver handles for stream 0x2f475990
+W0000 00:00:1790888334.431084   18526 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: cond/branch_executed/_110
+W0000 00:00:1790888675.224644   18526 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: assert_non_negative/assert_less_equal/Assert/AssertGuard/branch_executed/_68
+jit_optix_log(): [COMPILER] COMPILE ERROR: failed to create pipeline
+Info: Pipeline statistics
+	module(s)                            :     1
+	entry function(s)                    :     1
+	trace call(s)                        :     0
+	continuation callable call(s)        :     0
+	direct callable call(s)              :     0
+	basic block(s) in entry functions    :     1
+	instruction(s) in entry functions    :    36
+	non-entry function(s)                :     0
+	basic block(s) in non-entry functions:     0
+	instruction(s) in non-entry functions:     0
+	debug information                    :    no
+jit_optix_compile(): optixPipelineCreate() failed. Please see the PTX assembly listing and error message below:
+
+.version 9.0
+.target sm_75
+.address_size 64
+
+.const .align 8 .b8 params[48];
+
+.entry __raygen__af41b9bbe3ef6d9eba026c03d32bffb9() {
+    .reg.b8  %b <35>; .reg.b16  %w<35>; .reg.b32 %r<35>;
+    .reg.b64 %rd<35>; .reg.f16  %h<35>; .reg.f32 %f<35>;
+    .reg.f64 %d <35>; .reg.pred %p<35>;
+
+    call (%r0), _optix_get_launch_index_x, ();
+    call (%r2), _optix_get_launch_dimension_x, ();
+    ld.const.u32 %r1, [params+4];
+    add.u32 %r0, %r0, %r1;
+
+body:
+    ld.const.u64 %rd0, [params+8];
+    ldu.global.b64 %rd5, [%rd0];
+    mov.b64 %d7, 0xc081cda320000000;
+    ld.const.u64 %rd0, [params+16];
+    ldu.global.b64 %d8, [%rd0];
+    add.f64 %d9, %d7, %d8;
+    mov.b64 %d10, 0x3f45c969e0000000;
+    add.f64 %d11, %d9, %d10;
+    cvt.rn.f32.f64 %f12, %d11;
+    mov.b64 %d13, 0xc083d907a0000000;
+    ld.const.u64 %rd0, [params+24];
+    ldu.global.b64 %d14, [%rd0];
+    add.f64 %d15, %d13, %d14;
+    mov.b64 %d16, 0x3f4879e080000000;
+    add.f64 %d17, %d15, %d16;
+    cvt.rn.f32.f64 %f18, %d17;
+    mov.b64 %d19, 0x3ff8000000000000;
+    ld.const.u64 %rd0, [params+32];
+    ldu.global.b64 %d20, [%rd0];
+    add.f64 %d21, %d19, %d20;
+    cvt.rn.f32.f64 %f22, %d21;
+    mov.b32 %f23, 0x3f2a358b;
+    mov.b32 %f24, 0x3f3f3829;
+    mov.b32 %f25, 0x0;
+    mov.b32 %f26, 0x3fa6446c;
+    mov.b32 %r27, 0xff;
+    mov.b32 %r28, 0x1d;
+    mov.b32 %r29, 0x0;
+    mov.b32 %r30, 0x1;
+    mov.pred %p31, 0x1;
+    .reg.u32 %u32_out_<32>;
+    .reg.u32 %u32_z, %u32_count;
+    mov.u32 %u32_z, 0;
+    mov.u32 %u32_count, 0;
+    call (%u32_out_0, %u32_out_1, %u32_out_2, %u32_out_3, %u32_out_4, %u32_out_5, %u32_out_6, %u32_out_7, %u32_out_8, %u32_out_9, %u32_out_10, %u32_out_11, %u32_out_12, %u32_out_13, %u32_out_14, %u32_out_15, %u32_out_16, %u32_out_17, %u32_out_18, %u32_out_19, %u32_out_20, %u32_out_21, %u32_out_22, %u32_out_23, %u32_out_24, %u32_out_25, %u32_out_26, %u32_out_27, %u32_out_28, %u32_out_29, %u32_out_30, %u32_out_31), _optix_hitobject_traverse, (%u32_z, %rd5, %f12, %f18, %f22, %f23, %f24, %f25, %f25, %f26, %f25, %r27, %r28, %r29, %r30, %r29, %u32_count, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z, %u32_z);
+    .reg.u32 %u32_out_32;
+    call (%u32_out_32), _optix_hitobject_is_hit, ();
+    mov.b32 %r33, %u32_out_32;
+    setp.ne.u32 %p34, %r33, %r29;
+    ld.const.u64 %rd0, [params+40];
+    mad.wide.u32 %rd0, %r0, 1, %rd0;
+    selp.u16 %w0, 1, 0, %p34;
+    st.global.cs.b8 [%rd0], %w0;
+    ret;
+}
+
+
+COMPILE ERROR: failed to create pipeline
+Info: Pipeline statistics
+	module(s)                            :     1
+	entry function(s)                    :     1
+	trace call(s)                        :     0
+	continuation callable call(s)        :     0
+	direct callable call(s)              :     0
+	basic block(s) in entry functions    :     1
+	instruction(s) in entry functions    :    36
+	non-entry function(s)                :     0
+	basic block(s) in non-entry functions:     0
+	instruction(s) in non-entry functions:     0
+	debug information                    :    no
+
+
+Dr.Jit encountered an unrecoverable error and will now shut
+down. Please re-run your program in debug mode to check for
+out-of-bounds reads, writes, and other sources of undefined
+behavior. You can do so by calling
+
+   dr.set_flag(dr.JitFlag.Debug, True)
+
+at the beginning of the program. If these additional checks
+fail to pinpoint the problem, then you have likely found a
+bug. We are happy to help investigate and fix the problem if
+you can you create a self-contained reproducer and submit it
+at https://github.com/mitsuba-renderer/drjit.
+
+The error message of this specific failure is as follows:
+>>> jit_optix_check(): API error 7251 (OPTIX_ERROR_PIPELINE_LINK_ERROR): "Pipeline link error" in /project/ext/drjit-core/src/optix_core.cpp:405.

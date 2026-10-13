@@ -1,0 +1,247 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1791118771.078082   10405 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+pybullet build time: Jan 29 2025 23:17:20
+[I 2026-10-04 09:59:34,480] A new study created in Journal with name: ppo_urban
+I0000 00:00:1791118774.537162   10405 gpu_device.cc:2043] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 2094 MB memory:  -> device: 0, name: NVIDIA GeForce GTX 1650, pci bus id: 0000:05:00.0, compute capability: 7.5
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+Using cpu device
+Wrapping the env in a DummyVecEnv.
+Logging to tuning_smoke/urban/ppo/trial0/tb/PPO_1
+W0000 00:00:1791118789.995215   10405 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: cond/then/_0/cond/StatefulPartitionedCall/assert_less_equal_1/Assert/AssertGuard/branch_executed/_271
+I0000 00:00:1791118790.953055   10467 cuda_solvers.cc:175] Creating GpuSolver handles for stream 0x467894d0
+W0000 00:00:1791118794.064135   10405 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: cond_3/branch_executed/_301
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 30       |
+|    ep_rew_mean     | 66.6     |
+| time/              |          |
+|    fps             | 0        |
+|    iterations      | 1        |
+|    time_elapsed    | 83       |
+|    total_timesteps | 64       |
+---------------------------------
+W0000 00:00:1791118906.078379   10405 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: assert_equal_9/Assert/AssertGuard/branch_executed/_321
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 30           |
+|    ep_rew_mean          | 60.8         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 2            |
+|    time_elapsed         | 226          |
+|    total_timesteps      | 128          |
+| train/                  |              |
+|    approx_kl            | 6.885268e-06 |
+|    clip_fraction        | 0            |
+|    clip_range           | 0.2          |
+|    entropy_loss         | -2.84        |
+|    explained_variance   | 0.00184      |
+|    learning_rate        | 1.46e-05     |
+|    loss                 | 265          |
+|    n_updates            | 10           |
+|    policy_gradient_loss | -0.000434    |
+|    std                  | 1            |
+|    value_loss           | 578          |
+------------------------------------------
+-------------------------------------------
+| rollout/                |               |
+|    ep_len_mean          | 30            |
+|    ep_rew_mean          | 62.6          |
+| time/                   |               |
+|    fps                  | 0             |
+|    iterations           | 3             |
+|    time_elapsed         | 315           |
+|    total_timesteps      | 192           |
+| train/                  |               |
+|    approx_kl            | 2.2137538e-06 |
+|    clip_fraction        | 0             |
+|    clip_range           | 0.2           |
+|    entropy_loss         | -2.84         |
+|    explained_variance   | -0.0263       |
+|    learning_rate        | 1.46e-05      |
+|    loss                 | 140           |
+|    n_updates            | 20            |
+|    policy_gradient_loss | -0.000168     |
+|    std                  | 1             |
+|    value_loss           | 300           |
+-------------------------------------------
+-------------------------------------------
+| rollout/                |               |
+|    ep_len_mean          | 30            |
+|    ep_rew_mean          | 57.9          |
+| time/                   |               |
+|    fps                  | 0             |
+|    iterations           | 4             |
+|    time_elapsed         | 458           |
+|    total_timesteps      | 256           |
+| train/                  |               |
+|    approx_kl            | 7.4878335e-07 |
+|    clip_fraction        | 0             |
+|    clip_range           | 0.2           |
+|    entropy_loss         | -2.84         |
+|    explained_variance   | 0.0127        |
+|    learning_rate        | 1.46e-05      |
+|    loss                 | 246           |
+|    n_updates            | 30            |
+|    policy_gradient_loss | -6.34e-05     |
+|    std                  | 1             |
+|    value_loss           | 522           |
+-------------------------------------------
+-----------------------------------------
+| rollout/                |             |
+|    ep_len_mean          | 30          |
+|    ep_rew_mean          | 60.9        |
+| time/                   |             |
+|    fps                  | 0           |
+|    iterations           | 5           |
+|    time_elapsed         | 612         |
+|    total_timesteps      | 320         |
+| train/                  |             |
+|    approx_kl            | 8.61939e-06 |
+|    clip_fraction        | 0           |
+|    clip_range           | 0.2         |
+|    entropy_loss         | -2.84       |
+|    explained_variance   | 0.0105      |
+|    learning_rate        | 1.46e-05    |
+|    loss                 | 91.5        |
+|    n_updates            | 40          |
+|    policy_gradient_loss | -0.000509   |
+|    std                  | 1           |
+|    value_loss           | 194         |
+-----------------------------------------
+[I 2026-10-04 10:10:54,833] Trial 0 finished with value: 1.197334707394109 and parameters: {'learning_rate': 1.4614945627903865e-05, 'n_steps': 512, 'ent_coef': 0.001}. Best is trial 0 with value: 1.197334707394109.
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+Using cpu device
+Wrapping the env in a DummyVecEnv.
+Logging to tuning_smoke/urban/ppo/trial1/tb/PPO_1
+W0000 00:00:1791119459.113984   10405 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: assert_equal_30/Assert/AssertGuard/branch_executed/_351
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 30       |
+|    ep_rew_mean     | 63.5     |
+| time/              |          |
+|    fps             | 0        |
+|    iterations      | 1        |
+|    time_elapsed    | 89       |
+|    total_timesteps | 64       |
+---------------------------------
+W0000 00:00:1791119608.340057   10405 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: cond/branch_executed/_110
+------------------------------------------
+| rollout/                |              |
+|    ep_len_mean          | 30           |
+|    ep_rew_mean          | 64.6         |
+| time/                   |              |
+|    fps                  | 0            |
+|    iterations           | 2            |
+|    time_elapsed         | 251          |
+|    total_timesteps      | 128          |
+| train/                  |              |
+|    approx_kl            | 0.0003519589 |
+|    clip_fraction        | 0            |
+|    clip_range           | 0.2          |
+|    entropy_loss         | -2.84        |
+|    explained_variance   | -0.0234      |
+|    learning_rate        | 9.68e-05     |
+|    loss                 | 169          |
+|    n_updates            | 10           |
+|    policy_gradient_loss | -0.00334     |
+|    std                  | 1            |
+|    value_loss           | 422          |
+------------------------------------------
+-------------------------------------------
+| rollout/                |               |
+|    ep_len_mean          | 30            |
+|    ep_rew_mean          | 66.8          |
+| time/                   |               |
+|    fps                  | 0             |
+|    iterations           | 3             |
+|    time_elapsed         | 319           |
+|    total_timesteps      | 192           |
+| train/                  |               |
+|    approx_kl            | 0.00020916574 |
+|    clip_fraction        | 0             |
+|    clip_range           | 0.2           |
+|    entropy_loss         | -2.84         |
+|    explained_variance   | -0.00616      |
+|    learning_rate        | 9.68e-05      |
+|    loss                 | 197           |
+|    n_updates            | 20            |
+|    policy_gradient_loss | -0.00241      |
+|    std                  | 1             |
+|    value_loss           | 438           |
+-------------------------------------------
+-------------------------------------------
+| rollout/                |               |
+|    ep_len_mean          | 30            |
+|    ep_rew_mean          | 62.9          |
+| time/                   |               |
+|    fps                  | 0             |
+|    iterations           | 4             |
+|    time_elapsed         | 451           |
+|    total_timesteps      | 256           |
+| train/                  |               |
+|    approx_kl            | 0.00020061247 |
+|    clip_fraction        | 0             |
+|    clip_range           | 0.2           |
+|    entropy_loss         | -2.84         |
+|    explained_variance   | -0.0253       |
+|    learning_rate        | 9.68e-05      |
+|    loss                 | 256           |
+|    n_updates            | 30            |
+|    policy_gradient_loss | -0.00215      |
+|    std                  | 1             |
+|    value_loss           | 536           |
+-------------------------------------------
+-------------------------------------------
+| rollout/                |               |
+|    ep_len_mean          | 30            |
+|    ep_rew_mean          | 63.9          |
+| time/                   |               |
+|    fps                  | 0             |
+|    iterations           | 5             |
+|    time_elapsed         | 585           |
+|    total_timesteps      | 320           |
+| train/                  |               |
+|    approx_kl            | 0.00029048696 |
+|    clip_fraction        | 0             |
+|    clip_range           | 0.2           |
+|    entropy_loss         | -2.84         |
+|    explained_variance   | 0.0157        |
+|    learning_rate        | 9.68e-05      |
+|    loss                 | 93.5          |
+|    n_updates            | 40            |
+|    policy_gradient_loss | -0.00327      |
+|    std                  | 0.999         |
+|    value_loss           | 202           |
+-------------------------------------------
+[I 2026-10-04 10:21:45,811] Trial 1 finished with value: 1.1289312928660826 and parameters: {'learning_rate': 9.677867209910857e-05, 'n_steps': 512, 'ent_coef': 0.01}. Best is trial 0 with value: 1.197334707394109.
+Mejor intento #0: valor = 1.1973 | {'learning_rate': 1.4614945627903865e-05, 'n_steps': 512, 'ent_coef': 0.001}
+Intentos por estado: {'COMPLETE': 2}
+Guardado en tuning_smoke/ppo_best.json
+argv[0]=
+argv[0]=
+argv[0]=
+argv[0]=

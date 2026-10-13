@@ -1,0 +1,15 @@
+Evaluación de prueba: sáb 03 oct 2026 20:19:18 -03
+=== dqn: inicio 20:19:18 ===
+=== dqn: fin 20:20:54, código de salida 0 ===
+=== ppo: inicio 20:20:54 ===
+=== ppo: fin 20:22:10, código de salida 0 ===
+=== envelope: inicio 20:22:10 ===
+=== envelope: fin 20:25:08, código de salida 0 ===
+=== pgmorl: inicio 20:25:08 ===
+=== pgmorl: fin 20:28:09, código de salida 0 ===
+
+Huellas de los receptores por agente (deben coincidir entre agentes):
+  dqn: 6d4fb168 7c2f0ea8
+  ppo: 6d4fb168 7c2f0ea8
+  envelope: 6d4fb168 7c2f0ea8
+  pgmorl: 6d4fb168 7c2f0ea8

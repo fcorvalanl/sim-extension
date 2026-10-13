@@ -1,0 +1,78 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1790887091.530127   17012 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+pybullet build time: Jan 29 2025 23:17:20
+I0000 00:00:1790887095.090021   17012 gpu_device.cc:2043] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 1988 MB memory:  -> device: 0, name: NVIDIA GeForce GTX 1650, pci bus id: 0000:05:00.0, compute capability: 7.5
+[Gym] Extrayendo obstáculos de la escena 'munich'...
+[Gym] Escena Gigante (1475m). Ajustando densidad a: 1.5m
+[SionnaRT Slicer] Iniciando escaneo de escena (Densidad: 1.5m)
+[SionnaRT Slicer] Escaneo completado: 241254 puntos de obstáculo detectados.
+[ReceptorMobility] Obstáculos configurados: 1 estructuras cargadas.
+[A                             [A
+Using cuda device
+Wrapping the env in a DummyVecEnv.
+Logging to results_smoke/urban/dqn/seed0/tb/DQN_1
+W0000 00:00:1790887109.817466   17012 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: cond/then/_0/cond/StatefulPartitionedCall/cond_1/branch_executed/_368
+I0000 00:00:1790887110.907456   17092 cuda_solvers.cc:175] Creating GpuSolver handles for stream 0x2727b730
+W0000 00:00:1790887113.790270   17012 loop_optimizer.cc:934] Skipping loop optimization for Merge node with control input: assert_equal_9/Assert/AssertGuard/branch_executed/_321
+----------------------------------
+| rollout/            |          |
+|    ep_len_mean      | 30       |
+|    ep_rew_mean      | 52.7     |
+|    exploration_rate | 0.24     |
+| time/               |          |
+|    episodes         | 4        |
+|    fps              | 0        |
+|    time_elapsed     | 146      |
+|    total_timesteps  | 120      |
+| train/              |          |
+|    learning_rate    | 0.0001   |
+|    loss             | 1.37     |
+|    n_updates        | 17       |
+----------------------------------
+----------------------------------
+| rollout/            |          |
+|    ep_len_mean      | 30       |
+|    ep_rew_mean      | 53.3     |
+|    exploration_rate | 0.05     |
+| time/               |          |
+|    episodes         | 8        |
+|    fps              | 0        |
+|    time_elapsed     | 290      |
+|    total_timesteps  | 240      |
+| train/              |          |
+|    learning_rate    | 0.0001   |
+|    loss             | 1.23     |
+|    n_updates        | 47       |
+----------------------------------
+----------------------------------
+| rollout/            |          |
+|    ep_len_mean      | 30       |
+|    ep_rew_mean      | 49.6     |
+|    exploration_rate | 0.05     |
+| time/               |          |
+|    episodes         | 12       |
+|    fps              | 0        |
+|    time_elapsed     | 430      |
+|    total_timesteps  | 360      |
+| train/              |          |
+|    learning_rate    | 0.0001   |
+|    loss             | 1.05     |
+|    n_updates        | 77       |
+----------------------------------
+----------------------------------
+| rollout/            |          |
+|    ep_len_mean      | 30       |
+|    ep_rew_mean      | 47.4     |
+|    exploration_rate | 0.05     |
+| time/               |          |
+|    episodes         | 16       |
+|    fps              | 0        |
+|    time_elapsed     | 574      |
+|    total_timesteps  | 480      |
+| train/              |          |
+|    learning_rate    | 0.0001   |
+|    loss             | 0.887    |
+|    n_updates        | 107      |
+----------------------------------
+argv[0]=

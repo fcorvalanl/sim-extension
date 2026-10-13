@@ -1,0 +1,13 @@
+metric,better,agent_a,agent_b,n_a,n_b,mean_a,std_a,mean_b,std_b,p_mann_whitney,a12,same_action_type
+hypervolume,mayor,dqn,envelope,1,1,0.048416,0.0,1.193262,0.0,nan,0.0,True
+utopia_distance,menor,dqn,envelope,1,1,1.17442,0.0,0.028677,0.0,nan,1.0,True
+hypervolume,mayor,ppo,pgmorl,1,1,0.050099,0.0,0.05479,0.0,nan,0.0,True
+utopia_distance,menor,ppo,pgmorl,1,1,1.165782,0.0,1.148486,0.0,nan,1.0,True
+hypervolume,mayor,dqn,ppo,1,1,0.048416,0.0,0.050099,0.0,nan,0.0,False
+utopia_distance,menor,dqn,ppo,1,1,1.17442,0.0,1.165782,0.0,nan,1.0,False
+hypervolume,mayor,dqn,pgmorl,1,1,0.048416,0.0,0.05479,0.0,nan,0.0,False
+utopia_distance,menor,dqn,pgmorl,1,1,1.17442,0.0,1.148486,0.0,nan,1.0,False
+hypervolume,mayor,ppo,envelope,1,1,0.050099,0.0,1.193262,0.0,nan,0.0,False
+utopia_distance,menor,ppo,envelope,1,1,1.165782,0.0,0.028677,0.0,nan,1.0,False
+hypervolume,mayor,envelope,pgmorl,1,1,1.193262,0.0,0.05479,0.0,nan,1.0,False
+utopia_distance,menor,envelope,pgmorl,1,1,0.028677,0.0,1.148486,0.0,nan,0.0,False

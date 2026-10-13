@@ -1,0 +1,15 @@
+{
+  "algo": "dqn",
+  "scenario": "urban",
+  "tune_steps": 300,
+  "best_value": 1.9980780879140938,
+  "best_trial": 1,
+  "params": {
+    "learning_rate": 7.473994307167863e-05,
+    "exploration_fraction": 0.3089978724418172,
+    "target_update_interval": 1000
+  },
+  "trials": {
+    "COMPLETE": 2
+  }
+}

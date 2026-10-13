@@ -1,0 +1,73 @@
+{
+  "algo": "dqn",
+  "scenario": "urban",
+  "steps": 500,
+  "seed": 0,
+  "smoke": true,
+  "no_tuned": false,
+  "tuned_dir": "tuning_smoke",
+  "action_mode": "discrete",
+  "device": "cuda",
+  "tuned_from": {
+    "file": "tuning_smoke/dqn_best.json",
+    "best_trial": 1,
+    "best_value": 1.9980780879140938
+  },
+  "hyperparams": {
+    "learning_rate": 7.473994307167863e-05,
+    "buffer_size": 50000,
+    "batch_size": 64,
+    "gamma": 0.99,
+    "learning_starts": 50,
+    "exploration_fraction": 0.3089978724418172,
+    "target_update_interval": 1000,
+    "policy_kwargs": {
+      "net_arch": [
+        256,
+        256,
+        256,
+        256
+      ]
+    }
+  },
+  "train_kwargs": {},
+  "ref_point": [
+    0.0,
+    -100.0
+  ],
+  "se_criterion": "mean",
+  "sinr_min_db": null,
+  "scenario_params": {
+    "name": "urban",
+    "scene_name": "munich",
+    "altitude": 100.0,
+    "area": null,
+    "start_xy": [
+      0.0,
+      0.0
+    ],
+    "num_receivers": 10,
+    "dt": 1.0,
+    "max_steps": 30,
+    "v_max": 10.0,
+    "tx_power_dbm": 30.0,
+    "frequency_mhz": 3500.0,
+    "bandwidth_hz": 20000000.0,
+    "rx_positions": null,
+    "rx_goals": null
+  },
+  "uav_params": {
+    "W": 20.0,
+    "rho": 1.225,
+    "R": 0.4,
+    "A": 0.503,
+    "Omega": 300.0,
+    "U_tip": 120.0,
+    "s": 0.05,
+    "d0": 0.6,
+    "k": 0.1,
+    "delta": 0.012,
+    "P_tx": 1.0,
+    "P_circ": 5.0
+  }
+}
