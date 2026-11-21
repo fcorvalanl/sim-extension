@@ -4,7 +4,7 @@
 # Registra los identificadores en logs/launches.log y en logs/last_tune_jobs.
 set -eu
 K=${1:-3}
-SCENARIO=${2:-urban}
+SCENARIO=${2:-simple_street_canyon}
 mkdir -p logs
 ids=()
 for algo in dqn ppo envelope pgmorl; do

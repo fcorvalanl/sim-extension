@@ -14,7 +14,7 @@
 #SBATCH --job-name=simext-tune
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=12
-#SBATCH --mem=60G
+#SBATCH --mem=50G
 #SBATCH --time=48:00:00
 #SBATCH --output=logs/%x_%A_%a.out
 # AJUSTAR según tu clúster (descomenta si corresponde):
@@ -26,7 +26,7 @@ source "${VENV:-$HOME/tesis/venv}/bin/activate"   # AJUSTAR o exportar VENV
 export WANDB_MODE=offline
 
 ALGO=${ALGO:?Falta ALGO (dqn, ppo, envelope o pgmorl)}
-SCENARIO=${SCENARIO:-urban}
+SCENARIO=${SCENARIO:-simple_street_canyon}
 K=${K:-3}
 export OMP_NUM_THREADS=$(( SLURM_CPUS_PER_TASK / K ))
 mkdir -p logs/tune

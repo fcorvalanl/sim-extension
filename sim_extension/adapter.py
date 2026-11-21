@@ -103,13 +103,15 @@ def build_setpoint(vx, vy, vr, vz):
     """Consigna del modo 6 en el orden que espera el simulador: [vx, vy, vr, vz]."""
     return np.array([vx, vy, vr, vz], dtype=np.float32)
 
-def get_tx_power_dbm(env) -> float:
+def get_tx_power_dbm(env):
     """Potencia total de transmisión que usa el trazador de rayos [dBm].
- 
-    DroneEnv acepta tx_power_dbm, pero no lo pasa al trazador (línea comentada
-    en gymnasium_env.py), el trazador usa su propio valor (20 dBm por defecto).
-    """
-    rt = env.unwrapped.rt
+     
+        DroneEnv acepta tx_power_dbm, pero no lo pasa al trazador (línea comentada
+        en gymnasium_env.py), el trazador usa su propio valor (20 dBm por defecto).
+        """
+    rt = getattr(env.unwrapped, "rt", None)
     if hasattr(rt, "_total_tx_power_dbm"):
         return float(rt._total_tx_power_dbm())
-    return float(rt.tx_power_dbm_total)
+    if hasattr(rt, "tx_power_dbm_total"):
+        return float(rt.tx_power_dbm_total)
+    return None

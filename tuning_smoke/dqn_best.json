@@ -1,13 +1,13 @@
 {
   "algo": "dqn",
-  "scenario": "urban",
+  "scenario": "simple_street_canyon",
   "tune_steps": 300,
-  "best_value": 1.9980780879140938,
-  "best_trial": 1,
+  "best_value": 5.0194614761576535,
+  "best_trial": 0,
   "params": {
-    "learning_rate": 7.473994307167863e-05,
-    "exploration_fraction": 0.3089978724418172,
-    "target_update_interval": 1000
+    "learning_rate": 0.0001356774589491733,
+    "exploration_fraction": 0.4395713266826725,
+    "target_update_interval": 500
   },
   "trials": {
     "COMPLETE": 2

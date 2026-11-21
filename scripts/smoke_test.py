@@ -1,6 +1,7 @@
 """
 Prueba de humo con el simulador real: pocos pasos de la pila completa.
 Ejecutar: python scripts/smoke_test.py [continuous|discrete]
+Ejemplo: python scripts/smoke_test.py continuous simple_street_canyon
 """
 import sys
 
@@ -10,7 +11,8 @@ from sim_extension import adapter
 from sim_extension.envs import make_env
 
 mode = sys.argv[1] if len(sys.argv) > 1 else "continuous"
-env = make_env("urban", reward="vector", action_mode=mode)
+scenario = sys.argv[2] if len(sys.argv) > 2 else "urban"
+env = make_env(scenario, reward="vector", action_mode=mode)
 obs, _ = env.reset(seed=0)
 print(f"Observación: {obs.shape} | Acciones: {env.action_space}")
 for t in range(15):

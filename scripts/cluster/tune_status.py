@@ -2,7 +2,7 @@
 Estado de los estudios de Optuna, sin cargar el simulador ni TensorFlow
 (apto para el nodo de acceso del clúster).
 Uso, desde la raíz de sim-extension:
-    python scripts/cluster/tune_status.py              # todos los agentes, escenario urban
+    python scripts/cluster/tune_status.py              # todos los agentes, escenario simple_street_canyon
     python scripts/cluster/tune_status.py --scenario urban --algo dqn
 """
 import argparse
@@ -11,7 +11,7 @@ from pathlib import Path
 import optuna
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--scenario", default="urban")
+ap.add_argument("--scenario", default="simple_street_canyon")
 ap.add_argument("--algo", nargs="*", default=["dqn", "ppo", "envelope", "pgmorl"])
 ap.add_argument("--dir", default="tuning")
 args = ap.parse_args()

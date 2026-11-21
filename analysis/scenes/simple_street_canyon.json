@@ -1,0 +1,44 @@
+{
+  "escena": "simple_street_canyon",
+  "tamano_m": [
+    186,
+    121
+  ],
+  "centro_xy": [
+    -0.8,
+    0.2
+  ],
+  "cabe_cuadrado_de_lado": false,
+  "nivel_suelo_m": -0.0,
+  "rayos_sin_impacto": 0.04,
+  "escena_completa": {
+    "fraccion_construida": 0.23,
+    "altura_media_m": 34.3,
+    "altura_mediana_m": 29.1,
+    "altura_p90_m": 51.0,
+    "altura_max_m": 51.0,
+    "fraccion_sobre_vuelo": 0.0
+  },
+  "cuadrado_central": {
+    "fraccion_construida": 0.23,
+    "altura_media_m": 34.3,
+    "altura_mediana_m": 29.1,
+    "altura_p90_m": 51.0,
+    "altura_max_m": 51.0,
+    "fraccion_sobre_vuelo": 0.0
+  },
+  "simulador": {
+    "ms_por_paso": 422,
+    "termino_por_colision": false,
+    "receptores": 10,
+    "receptores_x": [
+      -68,
+      91
+    ],
+    "receptores_y": [
+      -54,
+      55
+    ],
+    "sinr_db_media": 15.3
+  }
+}

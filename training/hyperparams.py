@@ -119,5 +119,5 @@ PGMORL_EVAL_EPISODES = 1
 # Escenarios de los experimentos (make_experiments.py incluye solo los listos)
 # y escenario de la búsqueda de hiperparámetros.
 # ---------------------------------------------------------------------------
-EXPERIMENT_SCENARIOS = ["usach", "usach_evac", "suburban", "suburban_evac"]
-TUNE_SCENARIO = "usach"
+TUNE_SCENARIO = "simple_street_canyon"            # escenario de la búsqueda de hiperparámetros
+EXPERIMENT_SCENARIOS = ["simple_street_canyon"]   # por ahora, solo el escenario simple
