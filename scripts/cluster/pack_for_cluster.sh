@@ -31,6 +31,7 @@ tar -czf "$OUT" -C "$PARENT" \
     --exclude='sim-extension/results*' --exclude='sim-extension/tuning*' \
     --exclude='sim-extension/analysis_smoke' --exclude='sim-extension/logs' \
     --exclude='sim-extension/wandb' --exclude='sim-extension/.venv*' \
+    --exclude='Environment-drones/.git' --exclude='Environment-drones/Resultados/*' \
     sim-extension Environment-drones
 ls -lh "$OUT"
 echo "Copia este archivo al notebook o a un pendrive."

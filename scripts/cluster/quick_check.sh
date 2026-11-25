@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # EN EL CLÚSTER, en un nodo con GPU (~40-60 min). Reemplaza setup_check y smoke_check
 # cuando hay poco tiempo. Desde la raíz de sim-extension:
-#   srun --gres=gpu:1 --cpus-per-task=12 --mem=48G --time=02:00:00 --pty bash   # sesión interactiva
+#   srun -p GPU -A default --gres=gpu:A30:1 --cpus-per-task=12 --mem=48G --time=02:00:00 --pty bash   # sesión interactiva
 #   bash scripts/cluster/quick_check.sh
 # o sin sesión interactiva:
 #   sbatch --gres=gpu:1 --cpus-per-task=12 --mem=48G --time=02:00:00 \
