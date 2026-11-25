@@ -9,11 +9,11 @@
 #SBATCH --job-name=simext-analyze
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
-#SBATCH --time=00:30:00
+#SBATCH --time=00:30:00          # sin GPU, pero tu cuenta solo puede usar la partición GPU
 #SBATCH --output=logs/%x_%j.out
-# AJUSTAR según tu clúster (descomenta si corresponde):
-##SBATCH --partition=NOMBRE_PARTICION
-##SBATCH --account=NOMBRE_CUENTA
+# Clúster DIINF: partición GPU (2 nodos, 2 A30 y 48 CPU cada uno, 119 GiB), cuenta default
+#SBATCH --partition=GPU
+#SBATCH --account=default
 
 set -u
 source "${VENV:-$HOME/tesis/venv}/bin/activate"   # AJUSTAR o exportar VENV

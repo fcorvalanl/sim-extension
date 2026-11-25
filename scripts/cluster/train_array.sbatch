@@ -20,14 +20,14 @@
 #   EPISODES=5     episodios de evaluación por política
 #
 #SBATCH --job-name=simext-train
-#SBATCH --gres=gpu:1
+#SBATCH --gres=gpu:A30:1
 #SBATCH --cpus-per-task=12
-#SBATCH --mem=60G
+#SBATCH --mem=55G             # 2 por nodo: 110 de 119 GiB
 #SBATCH --time=48:00:00
 #SBATCH --output=logs/%x_%A_%a.out
-# AJUSTAR según tu clúster (descomenta si corresponde):
-##SBATCH --partition=NOMBRE_PARTICION
-##SBATCH --account=NOMBRE_CUENTA
+# Clúster DIINF: partición GPU (2 nodos, 2 A30 y 48 CPU cada uno, 119 GiB), cuenta default
+#SBATCH --partition=GPU
+#SBATCH --account=default
 
 set -u
 source "${VENV:-$HOME/tesis/venv}/bin/activate"   # AJUSTAR o exportar VENV
