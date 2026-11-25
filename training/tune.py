@@ -26,6 +26,9 @@ Ejemplos (desde la raíz de sim-extension):
 """
 import argparse
 import json
+import platform
+import subprocess
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -214,6 +217,12 @@ def _objective_pgmorl(trial, scenario, hp, steps, smoke, val_env, seeds, E_ref, 
 
 
 # ---------------------------------------------------------------------------
+# Constantes del muestreador y de la poda: se usan en open_study y quedan en el registro
+TPE_STARTUP_TRIALS = 5
+PRUNER_STARTUP_TRIALS = 4
+PRUNER_WARMUP_STEPS = 1
+
+
 def open_study(algo, scenario):
     import optuna
     path = TUNING_DIR / scenario / f"{algo}.journal"
@@ -224,14 +233,83 @@ def open_study(algo, scenario):
     except ImportError:                            # Optuna 3.x
         backend = optuna.storages.JournalFileStorage(str(path))
     storage = optuna.storages.JournalStorage(backend)
-    sampler = optuna.samplers.TPESampler(n_startup_trials=5, constant_liar=True)
-    pruner = optuna.pruners.MedianPruner(n_startup_trials=4, n_warmup_steps=1)
+    sampler = optuna.samplers.TPESampler(n_startup_trials=TPE_STARTUP_TRIALS, constant_liar=True)
+    pruner = optuna.pruners.MedianPruner(n_startup_trials=PRUNER_STARTUP_TRIALS,
+                                         n_warmup_steps=PRUNER_WARMUP_STEPS)
     return optuna.create_study(study_name=f"{algo}_{scenario}", storage=storage,
                                sampler=sampler, pruner=pruner, direction="maximize",
                                load_if_exists=True)
 
 
-def write_best(study, algo, scenario, steps):
+def _git_state():
+    """Commit de sim-extension y cantidad de archivos modificados respecto de él."""
+    def run(*cmd):
+        try:
+            return subprocess.run(["git", *cmd], capture_output=True, text=True,
+                                  timeout=10).stdout.strip()
+        except (OSError, subprocess.SubprocessError):
+            return ""
+    commit = run("rev-parse", "HEAD") or None
+    dirty = run("status", "--porcelain", "--untracked-files=no")
+    return dict(commit=commit, modified_files=len(dirty.splitlines()) if commit else None)
+
+
+def _versions():
+    from importlib.metadata import PackageNotFoundError, version
+    out = dict(python=platform.python_version())
+    for pkg in ("optuna", "stable-baselines3", "morl-baselines", "torch", "sionna",
+                "mitsuba", "numpy", "gymnasium", "mo-gymnasium"):
+        try:
+            out[pkg] = version(pkg)
+        except PackageNotFoundError:
+            pass
+    return out
+
+
+def run_config(algo, scenario, steps, smoke, best_params, distributions=None):
+    """Todo lo necesario para repetir la búsqueda y entrenar con su resultado.
+
+    Mismo espíritu que el config.json de train.py: valores fijos, valores buscados,
+    espacio de búsqueda, escenario, UAV, reglas de validación, código y versiones.
+    """
+    sc = get_scenario(scenario)
+    max_steps = SMOKE_MAX_STEPS if smoke else sc.max_steps
+    fixed = dict(HYPERPARAMS[algo])
+    overrides = dict(SMOKE_OVERRIDES[algo]) if smoke else (
+        dict(TUNE_PGMORL_STRUCTURE) if algo == "pgmorl" else {})
+    tuned = {**fixed, **best_params, **overrides}    # exactamente lo que usó el intento
+    scenario_params = sc.to_dict()
+    scenario_params["max_steps"] = max_steps
+    space = None
+    if distributions:
+        from optuna.distributions import distribution_to_json
+        space = {k: json.loads(distribution_to_json(d)) for k, d in distributions.items()}
+    return dict(
+        created=datetime.now().astimezone().isoformat(timespec="seconds"),
+        smoke=smoke,
+        action_mode=ACTION_MODE[algo],
+        fixed_hyperparams=fixed,              # valores de hyperparams.py antes de buscar
+        tune_overrides=overrides,             # solo durante la búsqueda (no en el entrenamiento)
+        trial_hyperparams=tuned,              # valores completos del mejor intento
+        search_space=space,
+        search=dict(trials=2 if smoke else TUNE_TRIALS, steps_per_trial=steps,
+                    reports_per_trial=TUNE_REPORTS,
+                    sampler=dict(name="TPESampler", n_startup_trials=TPE_STARTUP_TRIALS,
+                                 constant_liar=True),
+                    pruner=dict(name="MedianPruner", n_startup_trials=PRUNER_STARTUP_TRIALS,
+                                n_warmup_steps=PRUNER_WARMUP_STEPS)),
+        validation=dict(seed_base=VAL_SEED_BASE, episodes_mono=VAL_EPISODES_MONO,
+                        weights_envelope=VAL_WEIGHTS_ENVELOPE,
+                        hv_ref_physical=[0.0, -worst_energy_J(sc, max_steps)]),
+        ref_point=REF_POINT,
+        scenario_params=scenario_params,
+        uav_params=vars(UAVParams(P_tx=dbm_to_w(sc.tx_power_dbm))),
+        code=_git_state(),
+        versions=_versions(),
+    )
+
+
+def write_best(study, algo, scenario, steps, smoke=False):
     import optuna
     done = [t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE]
     if not done:
@@ -241,11 +319,19 @@ def write_best(study, algo, scenario, steps):
     states = {s.name: sum(t.state == s for t in study.trials) for s in optuna.trial.TrialState}
     info = dict(algo=algo, scenario=scenario, tune_steps=steps, best_value=best.value,
                 best_trial=best.number, params=best.params,
-                trials={k: v for k, v in states.items() if v})
+                trials={k: v for k, v in states.items() if v},
+                config=run_config(algo, scenario, steps, smoke, best.params,
+                                  best.distributions))
     path = TUNING_DIR / f"{algo}_best.json"
-    path.write_text(json.dumps(info, indent=2))
+    path.write_text(json.dumps(info, indent=2, default=str))
     print(f"Mejor intento #{best.number}: valor = {best.value:.4f} | {best.params}")
     print(f"Intentos por estado: {info['trials']}")
+    c = info["config"]["code"]
+    if c["commit"] is None:
+        print("Aviso: no se pudo leer el commit de git (se guarda sin él).")
+    elif c["modified_files"]:
+        print(f"Aviso: {c['modified_files']} archivo(s) con cambios sin commit respecto de "
+              f"{c['commit'][:8]}; el registro no los identifica.")
     print(f"Guardado en {path}")
 
 
@@ -272,7 +358,7 @@ def main():
         stop = optuna.study.MaxTrialsCallback(n_trials, states=(S.COMPLETE, S.PRUNED, S.FAIL))
         study.optimize(make_objective(args.algo, args.scenario, steps, args.smoke),
                        callbacks=[stop], catch=(RuntimeError, ValueError))
-    write_best(study, args.algo, args.scenario, steps)
+    write_best(study, args.algo, args.scenario, steps, smoke=args.smoke)
 
 
 if __name__ == "__main__":
