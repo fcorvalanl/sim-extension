@@ -44,6 +44,9 @@ check "evaluate.py: --max-steps"                  training/evaluate.py      "--m
 check "scene_heightmap.py"                        scripts/scene_heightmap.py "def load_or_compute"     "verificacion_canyon.zip: scripts/scene_heightmap.py"
 check "plot_trajectory.py dibuja la escena"       scripts/plot_trajectory.py "def draw_scene"          "verificacion_canyon.zip: scripts/plot_trajectory.py"
 
+echo "== registro_tune.zip =="
+check "tune.py guarda la configuración completa" training/tune.py    "def run_config"           "registro_tune.zip: training/tune.py"
+
 echo "== Cambios manuales =="
 check "test_envs.py espera 7,2 J (EARTH)"         tests/test_envs.py        "6\.8 \+ 4\.0"             "CAMBIOS_MANUALES.md, punto 1"
 check "scenarios.py: 20 dBm"                      sim_extension/scenarios.py "tx_power_dbm: float = 20" "CAMBIOS_MANUALES.md, punto 2"

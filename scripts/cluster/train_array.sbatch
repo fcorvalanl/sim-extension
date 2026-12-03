@@ -25,9 +25,10 @@
 #SBATCH --mem=55G             # 2 por nodo: 110 de 119 GiB
 #SBATCH --time=48:00:00
 #SBATCH --output=logs/%x_%A_%a.out
-# Clúster DIINF: partición GPU (2 nodos, 2 A30 y 48 CPU cada uno, 119 GiB), cuenta default
+# Clúster DIINF: partición GPU (2 nodos, 2 A30 y 48 CPU cada uno, 119 GiB).
+# La cuenta (default) se asigna sola; la reserva, si existe, se pasa con
+# export SBATCH_RESERVATION=gpu1 antes de lanzar (no va en este archivo).
 #SBATCH --partition=GPU
-#SBATCH --account=default
 
 set -u
 source "${VENV:-$HOME/tesis/venv}/bin/activate"   # AJUSTAR o exportar VENV

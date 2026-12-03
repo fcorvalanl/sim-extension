@@ -4,11 +4,8 @@
 # comparten el estudio (tuning/<escenario>/<algo>.journal) y se detienen
 # cuando el estudio completa TUNE_TRIALS intentos.
 #
-# Uso, desde la raíz de sim-extension (un arreglo por agente):
-#   for algo in dqn ppo envelope pgmorl; do
-#       sbatch --array=0-0 --export=ALL,ALGO=$algo,K=3 scripts/cluster/tune_array.sbatch
-#   done
-# Con 4 GPU, esto usa una GPU por agente, con 3 trabajadores en cada una.
+# Uso, desde la raíz de sim-extension: bash scripts/cluster/launch_tune.sh 4
+# (envía un trabajo por agente: una GPU por agente, K = 4 trabajadores en cada una).
 # Si una tarea se corta, relanzarla continúa el mismo estudio.
 #
 #SBATCH --job-name=simext-tune
@@ -17,9 +14,10 @@
 #SBATCH --mem=50G             # 2 por nodo: 100 de 119 GiB
 #SBATCH --time=48:00:00
 #SBATCH --output=logs/%x_%A_%a.out
-# Clúster DIINF: partición GPU (2 nodos, 2 A30 y 48 CPU cada uno, 119 GiB), cuenta default
+# Clúster DIINF: partición GPU (2 nodos, 2 A30 y 48 CPU cada uno, 119 GiB).
+# La cuenta (default) se asigna sola; la reserva, si existe, se pasa con
+# export SBATCH_RESERVATION=gpu1 antes de lanzar (no va en este archivo).
 #SBATCH --partition=GPU
-#SBATCH --account=default
 
 set -u
 source "${VENV:-$HOME/tesis/venv}/bin/activate"   # AJUSTAR o exportar VENV
