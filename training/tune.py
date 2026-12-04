@@ -309,23 +309,35 @@ def run_config(algo, scenario, steps, smoke, best_params, distributions=None):
     )
 
 
-def write_best(study, algo, scenario, steps, smoke=False):
+def write_best(study, algo, scenario, steps, smoke=False, n_trials=TUNE_TRIALS):
+    """Guarda el mejor intento DENTRO del presupuesto: los intentos #0 a #n_trials-1.
+
+    Los intentos numerados desde n_trials (posibles si varios trabajadores empezaron
+    uno nuevo mientras otros seguían corriendo) quedan registrados pero no compiten,
+    para que todos los agentes tengan el mismo presupuesto."""
     import optuna
-    done = [t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE]
+    S = optuna.trial.TrialState
+    in_budget = [t for t in study.trials if t.number < n_trials]
+    extra = [t.number for t in study.trials if t.number >= n_trials]
+    done = [t for t in in_budget if t.state == S.COMPLETE]
     if not done:
-        print("Aún no hay intentos completos.")
+        print("Aún no hay intentos completos dentro del presupuesto.")
         return
-    best = study.best_trial
-    states = {s.name: sum(t.state == s for t in study.trials) for s in optuna.trial.TrialState}
+    best = max(done, key=lambda t: t.value)
+    states = {s.name: sum(t.state == s for t in in_budget) for s in S}
     info = dict(algo=algo, scenario=scenario, tune_steps=steps, best_value=best.value,
                 best_trial=best.number, params=best.params,
                 trials={k: v for k, v in states.items() if v},
+                budget=dict(n_trials=n_trials, rule="mejor entre los intentos #0 a #n_trials-1",
+                            excluded_trials=extra),
                 config=run_config(algo, scenario, steps, smoke, best.params,
                                   best.distributions))
     path = TUNING_DIR / f"{algo}_best.json"
     path.write_text(json.dumps(info, indent=2, default=str))
     print(f"Mejor intento #{best.number}: valor = {best.value:.4f} | {best.params}")
-    print(f"Intentos por estado: {info['trials']}")
+    print(f"Intentos por estado (dentro del presupuesto): {info['trials']}")
+    if extra:
+        print(f"Fuera del presupuesto (registrados, no compiten): {extra}")
     c = info["config"]["code"]
     if c["commit"] is None:
         print("Aviso: no se pudo leer el commit de git (se guarda sin él).")
@@ -342,6 +354,9 @@ def main():
     ap.add_argument("--scenario", choices=list(SCENARIOS), default="urban")
     ap.add_argument("--smoke", action="store_true", help="2 intentos muy cortos")
     ap.add_argument("--report", action="store_true", help="solo informa el estado del estudio")
+    ap.add_argument("--recover", action="store_true",
+                    help="marca como fallidos los intentos que quedaron 'en curso' tras un corte "
+                         "(usar solo con el trabajo cancelado, antes de relanzar)")
     args = ap.parse_args()
 
     global TUNING_DIR
@@ -351,14 +366,29 @@ def main():
     n_trials = 2 if args.smoke else TUNE_TRIALS
 
     study = open_study(args.algo, args.scenario)
-    if not args.report:
-        # Se detiene cuando el estudio completo (todos los trabajadores) llega a n_trials
-        # Cuenta también los fallidos, para que la búsqueda siempre termine
-        S = optuna.trial.TrialState
-        stop = optuna.study.MaxTrialsCallback(n_trials, states=(S.COMPLETE, S.PRUNED, S.FAIL))
-        study.optimize(make_objective(args.algo, args.scenario, steps, args.smoke),
-                       callbacks=[stop], catch=(RuntimeError, ValueError))
-    write_best(study, args.algo, args.scenario, steps, smoke=args.smoke)
+    S = optuna.trial.TrialState
+    if args.recover:
+        # Tras un corte, los intentos interrumpidos quedan "en curso" para siempre y
+        # ocuparían cupos del presupuesto. Se marcan como fallidos (cuentan en el
+        # presupuesto, igual que cualquier fallo).
+        stale = [t for t in study.trials if t.state == S.RUNNING]
+        for t in stale:
+            study._storage.set_trial_state_values(t._trial_id, state=S.FAIL)
+        print(f"Intentos marcados como fallidos: {[t.number for t in stale] or 'ninguno'}")
+    elif not args.report:
+        # Presupuesto: exactamente n_trials intentos por estudio, sumando todos los
+        # trabajadores. Se cuentan también los intentos EN CURSO de los demás
+        # trabajadores; si no, cada trabajador que termina empieza otro mientras los
+        # demás siguen, y el estudio llega a n_trials + K - 1 intentos.
+        # Los fallidos cuentan, para que la búsqueda siempre termine.
+        counted = (S.COMPLETE, S.PRUNED, S.FAIL, S.RUNNING)
+        if sum(t.state in counted for t in study.trials) < n_trials:
+            stop = optuna.study.MaxTrialsCallback(n_trials, states=counted)
+            study.optimize(make_objective(args.algo, args.scenario, steps, args.smoke),
+                           callbacks=[stop], catch=(RuntimeError, ValueError))
+        else:
+            print(f"El estudio ya tiene {n_trials} intentos (o más); este trabajador no inicia otro.")
+    write_best(study, args.algo, args.scenario, steps, smoke=args.smoke, n_trials=n_trials)
 
 
 if __name__ == "__main__":
