@@ -21,8 +21,12 @@ from .scenarios import get_scenario
 SE_CRITERION = "mean"
 SINR_MIN_DB = None      # umbral de servicio; None = sin umbral
 
-# Cada cuántos pasos se vacían las cachés de Dr.Jit (ver maintenance.py)
-JIT_FLUSH_EVERY = 25
+# Cada cuántos pasos se vacían las cachés de Dr.Jit (ver maintenance.py).
+# El vaciado evita la fuga de memoria del anexo A.5, pero obliga a recompilar
+# los kernels (incluidos los de OptiX). Con 25 pasos, un paso tardaba en promedio
+# 6,2 s en el clúster; con 100, 2,1 s, igual que sin vaciar (step_profile.py,
+# 03-12-2026). No cambia ningún resultado: solo cuándo se compila.
+JIT_FLUSH_EVERY = 100
 
 
 def make_env(scenario="urban", reward="scalar", action_mode="continuous",

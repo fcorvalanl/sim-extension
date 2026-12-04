@@ -23,6 +23,15 @@ set -u
 source "${VENV:-$HOME/tesis/venv}/bin/activate"   # AJUSTAR o exportar VENV
 export WANDB_MODE=offline
 
+# Cachés de compilación en el disco LOCAL del nodo, una por trabajo, y no en $HOME
+# (disco de red con cuota de archivos). Con 8 procesos, la caché de CUDA (~/.nv)
+# llegó a 170 000 archivos y la de OptiX (~/.drjit/optix7cache.db) a 7,8 GB en un
+# día, y ambas hacían más lento cada paso (03-12-2026).
+export CUDA_CACHE_DISABLE=1
+export OPTIX_CACHE_PATH=/tmp/optix-$USER-$SLURM_JOB_ID
+mkdir -p "$OPTIX_CACHE_PATH"
+trap 'rm -rf "$OPTIX_CACHE_PATH"' EXIT
+
 ALGO=${ALGO:?Falta ALGO (dqn, ppo, envelope o pgmorl)}
 SCENARIO=${SCENARIO:-simple_street_canyon}
 K=${K:-3}
