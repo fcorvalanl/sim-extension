@@ -12,7 +12,7 @@
 #SBATCH --gres=gpu:A30:1
 #SBATCH --cpus-per-task=12
 #SBATCH --mem=50G             # 2 por nodo: 100 de 119 GiB
-#SBATCH --time=48:00:00
+#SBATCH --time=7-00:00:00         # 7 días: la partición no tiene límite (48 h cortó DQN y PPO el 04-12)
 #SBATCH --output=logs/%x_%A_%a.out
 # Clúster DIINF: partición GPU (2 nodos, 2 A30 y 48 CPU cada uno, 119 GiB).
 # La cuenta (default) se asigna sola; la reserva, si existe, se pasa con
@@ -39,6 +39,14 @@ export OMP_NUM_THREADS=$(( SLURM_CPUS_PER_TASK / K ))
 mkdir -p logs/tune
 
 echo "=== Búsqueda $ALGO/$SCENARIO en $(hostname), GPU $CUDA_VISIBLE_DEVICES, $K trabajadores | $(date) ==="
+# RECOVER=1: antes de empezar, marca como interrumpidos los intentos que quedaron
+# "en curso" por un corte anterior de ESTE agente y pone en cola su repetición con
+# los mismos hiperparámetros y la misma semilla. Solo si el trabajo anterior de este
+# agente ya terminó, y en UN solo trabajo por agente (si se lanzan dos trabajos del
+# mismo agente, el segundo va sin RECOVER y empieza después: --dependency=after:<id>+10).
+if [ "${RECOVER:-0}" = "1" ]; then
+    python training/tune.py --algo "$ALGO" --scenario "$SCENARIO" --recover
+fi
 pids=()
 for i in $(seq 1 "$K"); do
     python training/tune.py --algo "$ALGO" --scenario "$SCENARIO" \

@@ -23,7 +23,7 @@
 #SBATCH --gres=gpu:A30:1
 #SBATCH --cpus-per-task=12
 #SBATCH --mem=55G             # 2 por nodo: 110 de 119 GiB
-#SBATCH --time=48:00:00
+#SBATCH --time=7-00:00:00         # 7 días: la partición no tiene límite (48 h cortó DQN y PPO el 04-12)
 #SBATCH --output=logs/%x_%A_%a.out
 # Clúster DIINF: partición GPU (2 nodos, 2 A30 y 48 CPU cada uno, 119 GiB).
 # La cuenta (default) se asigna sola; la reserva, si existe, se pasa con

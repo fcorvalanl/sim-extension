@@ -174,7 +174,7 @@ def _objective_mono(trial, algo, scenario, hp, out, steps, smoke, report_every,
                 return False
             return True
 
-    model = build_mono(algo, scenario, hp, seed=trial.number, out=out, smoke=smoke)
+    model = build_mono(algo, scenario, hp, seed=trial_seed(trial), out=out, smoke=smoke)
     cb = TrialEval()
     model.learn(steps, callback=cb)
     if cb.pruned:
@@ -187,7 +187,7 @@ def _objective_envelope(trial, scenario, hp, steps, smoke, report_every, val_env
     # Calendarios explícitos sobre el presupuesto completo, para que entrenar
     # por tramos no reinicie la exploración ni la homotopía.
     hp.update(epsilon_decay_steps=steps, homotopy_decay_steps=steps)
-    agent = build_multi("envelope", scenario, hp, trial.number, REF_POINT, smoke=smoke, log=False)
+    agent = build_multi("envelope", scenario, hp, trial_seed(trial), REF_POINT, smoke=smoke, log=False)
     weights = preference_grid(VAL_WEIGHTS_ENVELOPE)
     done, k, hv = 0, 0, 0.0
     while done < steps:
@@ -207,7 +207,7 @@ def _objective_envelope(trial, scenario, hp, steps, smoke, report_every, val_env
 def _objective_pgmorl(trial, scenario, hp, steps, smoke, val_env, seeds, E_ref, hv_ref):
     # PGMORL no puede entrenarse por tramos (su calentamiento siempre se ejecuta
     # completo): cada intento corre su estructura de búsqueda completa, sin poda.
-    agent = build_multi("pgmorl", scenario, hp, trial.number, REF_POINT, smoke=smoke, log=False)
+    agent = build_multi("pgmorl", scenario, hp, trial_seed(trial), REF_POINT, smoke=smoke, log=False)
     ev = wrap_eval_env(eval_env("pgmorl", scenario, smoke=smoke), agent)
     agent.train(total_timesteps=steps, eval_env=ev, ref_point=np.array(REF_POINT))
     norm = find_obs_normalizer(agent.env)
@@ -309,16 +309,47 @@ def run_config(algo, scenario, steps, smoke, best_params, distributions=None):
     )
 
 
-def write_best(study, algo, scenario, steps, smoke=False, n_trials=TUNE_TRIALS):
-    """Guarda el mejor intento DENTRO del presupuesto: los intentos #0 a #n_trials-1.
+INTERRUPTED = "interrumpido"   # atributo de usuario que marca un intento cortado por una causa externa
+RETRY_OF = "reintento_de"      # atributo de usuario: número del intento original que este repite
 
-    Los intentos numerados desde n_trials (posibles si varios trabajadores empezaron
-    uno nuevo mientras otros seguían corriendo) quedan registrados pero no compiten,
-    para que todos los agentes tengan el mismo presupuesto."""
+
+def origin(t):
+    """Número del intento original: el propio, o el del intento que este repite."""
+    return int(t.user_attrs.get(RETRY_OF, t.number))
+
+
+def trial_seed(trial):
+    """Semilla del intento: su número, o el del original si es un reintento. Así un
+    reintento repite la misma configuración Y la misma semilla que el intento cortado."""
+    return origin(trial)
+
+
+def is_interrupted(t):
+    """Intento cortado por una causa externa (límite de tiempo, cancelación, corte del
+    nodo) y marcado así con --recover. No llegó a evaluarse: no cuenta en el presupuesto."""
+    return bool(t.user_attrs.get(INTERRUPTED, False))
+
+
+def budget_trials(study, n_trials):
+    """Los primeros n_trials intentos NO interrumpidos, por número: el presupuesto."""
+    valid = sorted((t for t in study.trials if not is_interrupted(t)), key=lambda t: t.number)
+    return valid[:n_trials], valid[n_trials:]
+
+
+def write_best(study, algo, scenario, steps, smoke=False, n_trials=TUNE_TRIALS):
+    """Guarda el mejor intento DENTRO del presupuesto: los primeros n_trials intentos
+    no interrumpidos, por número.
+
+    Los intentos interrumpidos por una causa externa (marcados con --recover) no
+    cuentan, porque no llegaron a evaluarse. Los intentos que exceden el presupuesto
+    (posibles si varios trabajadores empezaron uno nuevo mientras otros seguían
+    corriendo) quedan registrados pero no compiten. Así todos los agentes tienen el
+    mismo presupuesto de intentos evaluados. La regla no mira los valores obtenidos."""
     import optuna
     S = optuna.trial.TrialState
-    in_budget = [t for t in study.trials if t.number < n_trials]
-    extra = [t.number for t in study.trials if t.number >= n_trials]
+    in_budget, over = budget_trials(study, n_trials)
+    extra = [t.number for t in over]
+    interrupted = [t.number for t in study.trials if is_interrupted(t)]
     done = [t for t in in_budget if t.state == S.COMPLETE]
     if not done:
         print("Aún no hay intentos completos dentro del presupuesto.")
@@ -328,16 +359,30 @@ def write_best(study, algo, scenario, steps, smoke=False, n_trials=TUNE_TRIALS):
     info = dict(algo=algo, scenario=scenario, tune_steps=steps, best_value=best.value,
                 best_trial=best.number, params=best.params,
                 trials={k: v for k, v in states.items() if v},
-                budget=dict(n_trials=n_trials, rule="mejor entre los intentos #0 a #n_trials-1",
-                            excluded_trials=extra),
+                budget=dict(n_trials=n_trials,
+                            rule="mejor entre los primeros n_trials intentos no interrumpidos",
+                            trials_in_budget=[t.number for t in in_budget],
+                            excluded_trials=extra, interrupted_trials=interrupted,
+                            retries={t.number: origin(t) for t in in_budget
+                                     if RETRY_OF in t.user_attrs},
+                            complete=len(in_budget) == n_trials and all(
+                                t.state not in (S.RUNNING, S.WAITING) for t in in_budget)),
                 config=run_config(algo, scenario, steps, smoke, best.params,
                                   best.distributions))
     path = TUNING_DIR / f"{algo}_best.json"
     path.write_text(json.dumps(info, indent=2, default=str))
     print(f"Mejor intento #{best.number}: valor = {best.value:.4f} | {best.params}")
     print(f"Intentos por estado (dentro del presupuesto): {info['trials']}")
+    if interrupted:
+        print(f"Interrumpidos (no cuentan): {interrupted}")
+    if info["budget"]["retries"]:
+        print("Reintentos (intento nuevo <- original): "
+              + ", ".join(f"#{a} <- #{b}" for a, b in info["budget"]["retries"].items()))
     if extra:
         print(f"Fuera del presupuesto (registrados, no compiten): {extra}")
+    if not info["budget"]["complete"]:
+        print(f"Aviso: el presupuesto NO está completo ({len(in_budget)} de {n_trials} intentos, "
+              "o alguno sigue en curso). Este best.json es provisional.")
     c = info["config"]["code"]
     if c["commit"] is None:
         print("Aviso: no se pudo leer el commit de git (se guarda sin él).")
@@ -355,8 +400,8 @@ def main():
     ap.add_argument("--smoke", action="store_true", help="2 intentos muy cortos")
     ap.add_argument("--report", action="store_true", help="solo informa el estado del estudio")
     ap.add_argument("--recover", action="store_true",
-                    help="marca como fallidos los intentos que quedaron 'en curso' tras un corte "
-                         "(usar solo con el trabajo cancelado, antes de relanzar)")
+                    help="marca como interrumpidos los intentos que quedaron 'en curso' tras un "
+                         "corte y pone en cola su repetición (solo con el trabajo terminado)")
     args = ap.parse_args()
 
     global TUNING_DIR
@@ -368,26 +413,50 @@ def main():
     study = open_study(args.algo, args.scenario)
     S = optuna.trial.TrialState
     if args.recover:
-        # Tras un corte, los intentos interrumpidos quedan "en curso" para siempre y
-        # ocuparían cupos del presupuesto. Se marcan como fallidos (cuentan en el
-        # presupuesto, igual que cualquier fallo).
+        # Tras un corte externo (límite de tiempo, cancelación), los intentos que
+        # estaban corriendo quedan "en curso" para siempre. Se marcan como
+        # interrumpidos y fallidos: no cuentan en el presupuesto y la búsqueda los
+        # reemplaza. SOLO con el trabajo de ese agente terminado o cancelado: si
+        # hubiera trabajadores vivos, se marcarían intentos que siguen corriendo.
         stale = [t for t in study.trials if t.state == S.RUNNING]
         for t in stale:
+            study._storage.set_trial_user_attr(t._trial_id, INTERRUPTED, True)
             study._storage.set_trial_state_values(t._trial_id, state=S.FAIL)
-        print(f"Intentos marcados como fallidos: {[t.number for t in stale] or 'ninguno'}")
+        print(f"Intentos marcados como interrumpidos: {[t.number for t in stale] or 'ninguno'}")
+        # Reintentos: los interrumpidos que caben en el presupuesto se repiten con los
+        # MISMOS hiperparámetros y la misma semilla (como RetryFailedTrialCallback de
+        # Optuna), en orden de número. Si faltan más intentos que interrumpidos, el
+        # resto lo propone el muestreador como siempre. Es idempotente: los reintentos
+        # ya en cola, en curso o terminados cuentan como válidos y no se repiten.
+        trials = study.trials
+        valid = [t for t in trials if not is_interrupted(t)]
+        covered = {origin(t) for t in valid}
+        pending = sorted({origin(t) for t in trials if is_interrupted(t)} - covered)
+        params = {t.number: t.params for t in trials}
+        queued = pending[:max(n_trials - len(valid), 0)]
+        for o in queued:
+            study.enqueue_trial(params[o], user_attrs={RETRY_OF: o})
+        print(f"Reintentos en cola (mismos hiperparámetros y semilla): {queued or 'ninguno'}")
     elif not args.report:
-        # Presupuesto: exactamente n_trials intentos por estudio, sumando todos los
-        # trabajadores. Se cuentan también los intentos EN CURSO de los demás
-        # trabajadores; si no, cada trabajador que termina empieza otro mientras los
-        # demás siguen, y el estudio llega a n_trials + K - 1 intentos.
-        # Los fallidos cuentan, para que la búsqueda siempre termine.
+        # Presupuesto: exactamente n_trials intentos evaluados por estudio, sumando
+        # todos los trabajadores. Se cuentan también los intentos EN CURSO de los
+        # demás trabajadores (si no, el estudio llega a n_trials + K - 1), y los
+        # fallidos por el propio entrenamiento (para que la búsqueda siempre termine).
+        # No se cuentan los interrumpidos por causas externas (--recover).
         counted = (S.COMPLETE, S.PRUNED, S.FAIL, S.RUNNING)
-        if sum(t.state in counted for t in study.trials) < n_trials:
-            stop = optuna.study.MaxTrialsCallback(n_trials, states=counted)
+
+        def n_counted(st):
+            return sum(t.state in counted and not is_interrupted(t) for t in st.trials)
+
+        def stop_when_full(st, _trial):
+            if n_counted(st) >= n_trials:
+                st.stop()
+
+        if n_counted(study) < n_trials:
             study.optimize(make_objective(args.algo, args.scenario, steps, args.smoke),
-                           callbacks=[stop], catch=(RuntimeError, ValueError))
+                           callbacks=[stop_when_full], catch=(RuntimeError, ValueError))
         else:
-            print(f"El estudio ya tiene {n_trials} intentos (o más); este trabajador no inicia otro.")
+            print(f"El estudio ya tiene {n_trials} intentos; este trabajador no inicia otro.")
     write_best(study, args.algo, args.scenario, steps, smoke=args.smoke, n_trials=n_trials)
 
 

@@ -11,8 +11,11 @@ from pathlib import Path
 
 import optuna
 
-# Presupuesto de intentos: el mismo valor que usa tune.py. hyperparams.py solo tiene
-# constantes, así que importarlo no carga el simulador ni TensorFlow.
+# Presupuesto: los primeros TUNE_TRIALS intentos no interrumpidos (misma regla que tune.py).
+# WAITING = reintento en cola, aún no tomado por un trabajador. "reintentos: #18<-#14"
+# significa que el intento 18 repite los hiperparámetros y la semilla del 14.
+# TUNE_TRIALS se importa de hyperparams.py, que solo tiene constantes: importarlo no
+# carga el simulador ni TensorFlow.
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "training"))
 from hyperparams import TUNE_TRIALS  # noqa: E402
 
@@ -36,8 +39,10 @@ for algo in args.algo:
     storage = optuna.storages.JournalStorage(JournalFileBackend(str(path)))
     study = optuna.load_study(study_name=f"{algo}_{args.scenario}", storage=storage)
     S = optuna.trial.TrialState
-    dentro = [t for t in study.trials if t.number < N]
-    fuera = [t.number for t in study.trials if t.number >= N]
+    interr = [t.number for t in study.trials if t.user_attrs.get("interrumpido")]
+    validos = sorted((t for t in study.trials if not t.user_attrs.get("interrumpido")),
+                     key=lambda t: t.number)
+    dentro, fuera = validos[:N], [t.number for t in validos[N:]]
     cuenta = {s.name: sum(t.state == s for t in dentro) for s in S}
     cuenta = {k: v for k, v in cuenta.items() if v}
     completos = [t for t in dentro if t.state == S.COMPLETE]
@@ -47,5 +52,11 @@ for algo in args.algo:
     else:
         mejor = "sin intentos completos"
     extra = f" | fuera del presupuesto: {fuera}" if fuera else ""
+    extra += f" | interrumpidos: {interr}" if interr else ""
+    reint = [f"#{t.number}<-#{t.user_attrs['reintento_de']}" for t in dentro
+             if "reintento_de" in t.user_attrs]
+    extra += f" | reintentos: {', '.join(reint)}" if reint else ""
+    falta = N - len(dentro)
+    extra += f" | faltan {falta}" if falta > 0 else ""
     listo = Path(args.dir) / f"{algo}_best.json"
     print(f"{algo:9s} {cuenta} | {mejor}{extra} | best.json: {'sí' if listo.exists() else 'no'}")
