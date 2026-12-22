@@ -20,10 +20,14 @@ Ejemplos (desde la raíz de sim-extension):
   python training/evaluate.py --algo pgmorl --scenario urban --seed 0 --smoke
 
 Evaluar en otra escena un agente ya entrenado (verificación, sin reentrenar):
-  python training/evaluate.py --algo envelope --scenario simple_street_canyon --trained-on urban \
+  python training/evaluate.py --algo envelope --scenario street_canyon --trained-on urban \
       --seed 0 --smoke --max-steps 300
   Los resultados quedan en la carpeta del entrenamiento como
   evaluation_<escenario>.json y trajectories_<escenario>/, sin tocar los originales.
+
+Sensibilidad de Envelope a la cantidad de preferencias (sin reentrenar):
+  python training/evaluate.py --algo envelope --scenario simple_street_canyon --seed 0 --weights 21
+  Se guarda como evaluation_w21.json y trajectories_w21/; analyze.py --sensitivity lo compara.
 
 Guarda evaluation.json en la carpeta del entrenamiento y, salvo --no-traj, la
 trayectoria de cada episodio en trajectories/<política>_seed<semilla>.npz (ver
@@ -67,6 +71,11 @@ def _snapshot(u):
                 uav_vxy=np.asarray(adapter.get_uav_velocity_xy(u), float),
                 rx_xy=np.asarray(adapter.get_receivers_xy(u), float))
 
+
+# Evaluación principal: estos valores dan evaluation.json. Fijados antes de ver
+# resultados; cambiarlos guarda un archivo aparte (ver main).
+EVAL_EPISODES = 5           # episodios por política (semillas 10 000 a 10 004)
+EVAL_WEIGHTS_ENVELOPE = 11  # preferencias de Envelope: w = 0; 0,1; ...; 1
 
 # ---------------------------------------------------------------------------
 # Políticas
@@ -181,8 +190,9 @@ def main():
     ap.add_argument("--algo", choices=MONO + MULTI, required=True)
     ap.add_argument("--scenario", choices=list(SCENARIOS), required=True)
     ap.add_argument("--seed", type=int, default=0, help="semilla del ENTRENAMIENTO a evaluar")
-    ap.add_argument("--episodes", type=int, default=5, help="episodios por política")
-    ap.add_argument("--weights", type=int, default=11, help="preferencias para Envelope")
+    ap.add_argument("--episodes", type=int, default=EVAL_EPISODES, help="episodios por política")
+    ap.add_argument("--weights", type=int, default=EVAL_WEIGHTS_ENVELOPE,
+                    help="preferencias para Envelope")
     ap.add_argument("--smoke", action="store_true", help="evalúa results_smoke/ con episodios cortos")
     ap.add_argument("--no-traj", action="store_true", help="no guarda las trayectorias")
     ap.add_argument("--trained-on", choices=list(SCENARIOS), default=None,
@@ -199,6 +209,14 @@ def main():
     run_dir = root / trained_on / args.algo / f"seed{args.seed}"
     cross = trained_on != args.scenario          # evaluación en otra escena
     suffix = f"_{args.scenario}" if cross else ""
+    # Una evaluación con otra cantidad de preferencias (Envelope) o de episodios es
+    # un análisis adicional (por ejemplo, de sensibilidad): se guarda aparte, como
+    # evaluation_w21.json o evaluation_e20.json, sin tocar evaluation.json.
+    if not args.smoke:
+        if args.algo == "envelope" and args.weights != EVAL_WEIGHTS_ENVELOPE:
+            suffix += f"_w{args.weights}"
+        if args.episodes != EVAL_EPISODES:
+            suffix += f"_e{args.episodes}"
     max_steps = args.max_steps or (SMOKE_MAX_STEPS if args.smoke else None)
 
     sc = get_scenario(args.scenario)
@@ -231,6 +249,7 @@ def main():
     front = pareto_front(points)
     out = dict(algo=args.algo, scenario=args.scenario, trained_on=trained_on,
                max_steps=max_steps, train_seed=args.seed,
+               n_weights=args.weights if args.algo == "envelope" else None,
                eval_seeds=seeds, smoke=args.smoke, objective_space="[se_mean, -energy_J]",
                policies=results, pareto_indices=front)
     (run_dir / f"evaluation{suffix}.json").write_text(json.dumps(out, indent=2))

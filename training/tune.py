@@ -50,9 +50,50 @@ TUNING_DIR = Path("tuning")
 
 # ---------------------------------------------------------------------------
 # Espacios de búsqueda: dos o tres hiperparámetros influyentes por agente
+#
+# Ronda 1 (02 a 08-12-2026): tasa de aprendizaje de 1e-5 a 1e-3 en los cuatro agentes.
+# Ronda 2 (desde el 21-12-2026): la regla de borde del protocolo se aplica a todo
+# hiperparámetro buscado (ver edge_flags). Un rango cuyo mejor valor quedó en un borde
+# se desplaza hacia ese borde, conservando su ancho:
+#   - continuo: medio ancho en su escala (tasa de PPO y PGMORL: 1e-4 a 1e-2);
+#   - conjunto ordenado: un valor (sale el del extremo opuesto y entra el siguiente
+#     de la progresión).
+# Los miembros de una pareja (DQN-Envelope, PPO-PGMORL) que compartían un rango lo
+# siguen compartiendo (regla C del protocolo). La ronda 1 queda en tuning/ronda1/.
 # ---------------------------------------------------------------------------
+SEARCH_ROUND = {"dqn": 1, "ppo": 2, "envelope": 2, "pgmorl": 2}
+LR_RANGE = {"dqn": (1e-5, 1e-3), "envelope": (1e-5, 1e-3),
+            "ppo": (1e-4, 1e-2), "pgmorl": (1e-4, 1e-2)}     # ronda 1: todos (1e-5, 1e-3)
+ENT_COEF_CHOICES = [0.001, 0.01, 0.1]          # PPO y PGMORL; ronda 1: [0.0, 0.001, 0.01]
+ENVELOPE_TARGET_CHOICES = [50, 100, 200, 500]  # ronda 1: [100, 200, 500, 1000]
+EDGE_FRACTION = 0.15   # borde de un rango continuo: el 15 % exterior, en su escala
+
+
+def edge_flags(trial):
+    """Hiperparámetros del intento que quedaron en un borde de su rango (regla del protocolo).
+
+    Continuo: su posición en el rango, en la escala de la búsqueda (logarítmica o lineal),
+    cae en el 15 % exterior. Equivale a los umbrales de la ronda 1 para la tasa de
+    aprendizaje (bajo 2e-5 o sobre 5e-4 en 1e-5 a 1e-3). Conjunto numérico de 3 o más
+    valores: es su mínimo o su máximo. Devuelve {nombre: "inferior" | "superior"}."""
+    import math
+    out = {}
+    for name, d in trial.distributions.items():
+        v = trial.params[name]
+        if hasattr(d, "choices"):
+            vals = sorted(c for c in d.choices if isinstance(c, (int, float)))
+            if len(vals) == len(d.choices) and len(vals) >= 3:
+                out[name] = "inferior" if v == vals[0] else "superior" if v == vals[-1] else None
+        else:
+            f = math.log10 if getattr(d, "log", False) else (lambda x: x)
+            pos = (f(v) - f(d.low)) / (f(d.high) - f(d.low))
+            out[name] = ("inferior" if pos < EDGE_FRACTION else
+                         "superior" if pos > 1 - EDGE_FRACTION else None)
+    return {k: v for k, v in out.items() if v}
+
+
 def suggest(trial, algo):
-    lr = trial.suggest_float("learning_rate", 1e-5, 1e-3, log=True)
+    lr = trial.suggest_float("learning_rate", *LR_RANGE[algo], log=True)
     if algo == "dqn":
         return dict(learning_rate=lr,
                     exploration_fraction=trial.suggest_float("exploration_fraction", 0.1, 0.5),
@@ -61,14 +102,14 @@ def suggest(trial, algo):
     if algo == "ppo":
         return dict(learning_rate=lr,
                     n_steps=trial.suggest_categorical("n_steps", [256, 512, 1024]),
-                    ent_coef=trial.suggest_categorical("ent_coef", [0.0, 0.001, 0.01]))
+                    ent_coef=trial.suggest_categorical("ent_coef", ENT_COEF_CHOICES))
     if algo == "envelope":
         return dict(learning_rate=lr,
                     target_net_update_freq=trial.suggest_categorical(
-                        "target_net_update_freq", [100, 200, 500, 1000]))
+                        "target_net_update_freq", ENVELOPE_TARGET_CHOICES))
     if algo == "pgmorl":
         return dict(learning_rate=lr,
-                    ent_coef=trial.suggest_categorical("ent_coef", [0.0, 0.001, 0.01]))
+                    ent_coef=trial.suggest_categorical("ent_coef", ENT_COEF_CHOICES))
     raise ValueError(algo)
 
 
@@ -292,7 +333,7 @@ def run_config(algo, scenario, steps, smoke, best_params, distributions=None):
         tune_overrides=overrides,             # solo durante la búsqueda (no en el entrenamiento)
         trial_hyperparams=tuned,              # valores completos del mejor intento
         search_space=space,
-        search=dict(trials=2 if smoke else TUNE_TRIALS, steps_per_trial=steps,
+        search=dict(round=SEARCH_ROUND[algo], trials=2 if smoke else TUNE_TRIALS, steps_per_trial=steps,
                     reports_per_trial=TUNE_REPORTS,
                     sampler=dict(name="TPESampler", n_startup_trials=TPE_STARTUP_TRIALS,
                                  constant_liar=True),
@@ -356,8 +397,9 @@ def write_best(study, algo, scenario, steps, smoke=False, n_trials=TUNE_TRIALS):
         return
     best = max(done, key=lambda t: t.value)
     states = {s.name: sum(t.state == s for t in in_budget) for s in S}
-    info = dict(algo=algo, scenario=scenario, tune_steps=steps, best_value=best.value,
-                best_trial=best.number, params=best.params,
+    edges = edge_flags(best)
+    info = dict(algo=algo, scenario=scenario, round=SEARCH_ROUND[algo], tune_steps=steps,
+                best_value=best.value, best_trial=best.number, params=best.params, edges=edges,
                 trials={k: v for k, v in states.items() if v},
                 budget=dict(n_trials=n_trials,
                             rule="mejor entre los primeros n_trials intentos no interrumpidos",
@@ -375,6 +417,10 @@ def write_best(study, algo, scenario, steps, smoke=False, n_trials=TUNE_TRIALS):
     print(f"Intentos por estado (dentro del presupuesto): {info['trials']}")
     if interrupted:
         print(f"Interrumpidos (no cuentan): {interrupted}")
+    if edges:
+        print("Aviso: el mejor intento quedó en el borde del rango en "
+              + ", ".join(f"{k} ({v})" for k, v in edges.items())
+              + ". Ver la regla de borde del protocolo.")
     if info["budget"]["retries"]:
         print("Reintentos (intento nuevo <- original): "
               + ", ".join(f"#{a} <- #{b}" for a, b in info["budget"]["retries"].items()))
