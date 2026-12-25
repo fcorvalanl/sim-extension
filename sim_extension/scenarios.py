@@ -77,9 +77,10 @@ class Scenario:
 AREA_1KM = (-500.0, 500.0, -500.0, 500.0)    # área de servicio común de los escenarios propios
 
 SCENARIOS = {
-    # Solo verificación (trayectorias, evaluación en otra escena); no es escenario experimental.
+    # Escenario experimental desde el 25-12-2026: zona de seguridad común por episodio (safe_zone.py).
     "simple_street_canyon": Scenario(name="simple_street_canyon", scene_name="simple_street_canyon",
-                              altitude=100.0),
+                              altitude=100.0,
+        mobility="safe_zone", scene_dir=scene_dir("simple_street_canyon")),
     
     # Escena de desarrollo y validación (Sionna). 100 m: menor altura sin colisiones.
     "urban": Scenario(name="urban", scene_name="munich", altitude=100.0),
@@ -122,6 +123,8 @@ SCENARIOS = {
 
 def is_ready(sc: Scenario) -> bool:
     """Un escenario está listo si su escena existe (y sus datos de movilidad, si los usa)."""
+    if sc.mobility == "safe_zone":       # plantas de los edificios (scene_footprints.py)
+        return sc.scene_name is not None and (Path(sc.scene_dir or "") / "footprints.json").exists()
     if sc.scene_name is None:
         return False
     if sc.scene_name.endswith(".xml") and not Path(sc.scene_name).exists():

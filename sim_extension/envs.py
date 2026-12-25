@@ -61,7 +61,12 @@ def make_env(scenario="urban", reward="scalar", action_mode="continuous",
     params = replace(params or UAVParams(), P_tx=dbm_to_w(tx_dbm))
     area = sc.area or iface.get_scene_area(env.unwrapped)
 
-    if sc.mobility != "default":
+    if sc.mobility == "safe_zone":
+        # Zona de seguridad común por episodio; rutas que rodean los edificios (safe_zone.py)
+        from .safe_zone import Footprints, SafeZoneMobility
+        env = SafeZoneMobility(env, iface, sc.num_receivers,
+                               Footprints(Path(sc.scene_dir) / "footprints.json"))
+    elif sc.mobility != "default":
         # Rutas por la red peatonal (movilidad normal o evacuación), ver mobility.py
         from .mobility import PedestrianNetwork, ReceiverRoutes, SafeZones
         d = Path(sc.scene_dir)
